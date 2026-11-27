@@ -1,0 +1,3686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BE B1 Lab">
+<meta name="theme-color" content="#faf9f4">
+<title>Business English B1 Study Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f4; --card:#ffffff; --text:#0f172a; --muted:#64748b;
+  --accent:#297a2e; --accent-soft:rgba(41,122,46,.14);
+  --accent2:#d97706; --accent2-soft:rgba(217,119,6,.14);
+  --border:rgba(15,23,42,.08);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.1);
+  --ok:#15803d; --ok-soft:rgba(21,128,61,.12);
+  --radius:14px;
+  --shadow:0 1px 3px rgba(0,0,0,.06), 0 6px 20px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55}
+body{min-height:100vh;display:flex;flex-direction:column}
+.hidden{display:none !important}
+.mono{font-family:ui-monospace,'SF Mono','Cascadia Code',Menlo,Consolas,monospace}
+
+/* ---------- Header / Tabs ---------- */
+header{
+  background:var(--card);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+.header-inner{max-width:1120px;margin:0 auto;padding:.9rem 1.2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.15rem;letter-spacing:.2px}
+.brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.brand small{display:block;font-weight:400;font-size:.72rem;color:var(--muted);letter-spacing:.4px}
+nav.tabs{display:flex;gap:.3rem;margin-left:auto;flex-wrap:wrap}
+.tab-btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:.5rem .85rem;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:500;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tab-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.tab-btn.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.tab-btn svg{width:18px;height:18px}
+
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
+footer{border-top:1px solid var(--border);padding:1rem 1.2rem;text-align:center;color:var(--muted);font-size:.82rem}
+
+/* ---------- Shared ---------- */
+.view-title{font-size:1.5rem;font-weight:700;margin-bottom:.3rem}
+.view-sub{color:var(--muted);margin-bottom:1.4rem;font-size:.95rem}
+.pill-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.pill{
+  border:1px solid var(--border);background:var(--card);color:var(--muted);
+  padding:.42rem .9rem;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.88rem;font-weight:500;
+  transition:all .18s;
+}
+.pill:hover{border-color:var(--accent);color:var(--accent)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  border:none;border-radius:10px;padding:.7rem 1.3rem;cursor:pointer;font-family:inherit;font-weight:600;font-size:.95rem;
+  transition:transform .12s,box-shadow .18s,background .18s;
+}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(41,122,46,.28)}
+.btn-primary:hover{background:#226827}
+.btn-accent2{background:var(--accent2);color:#fff;box-shadow:0 4px 14px rgba(217,119,6,.28)}
+.btn-accent2:hover{background:#b86405}
+.btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-danger{background:var(--danger-soft);color:var(--danger);border:1px solid transparent}
+.btn svg{width:18px;height:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* ---------- Progress bar ---------- */
+.pbar{height:10px;background:rgba(15,23,42,.07);border-radius:999px;overflow:hidden;position:relative}
+.pbar > span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+
+/* ---------- Home ---------- */
+.overall{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.4rem;margin-bottom:1.6rem;flex-wrap:wrap}
+.overall .big{font-size:2.2rem;font-weight:700;color:var(--accent);line-height:1}
+.overall .pbar{flex:1;min-width:180px}
+.overall .label{color:var(--muted);font-size:.88rem}
+.unit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.unit-card{padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;position:relative;overflow:hidden}
+.unit-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.unit-card h3{font-size:1.15rem;font-weight:700;display:flex;align-items:baseline;gap:.5rem}
+.unit-card h3 .u-num{font-size:1.6rem;color:var(--accent2)}
+.unit-card .meta{color:var(--muted);font-size:.85rem}
+.unit-card .row{display:flex;gap:.5rem;margin-top:auto}
+.unit-card .row .btn{flex:1;padding:.55rem .6rem;font-size:.85rem}
+.home-actions{margin-top:1.4rem;display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* ---------- Flashcard ---------- */
+.flash-wrap{max-width:560px;margin:0 auto}
+.flash-hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:.9rem;color:var(--muted)}
+.flash-hud strong{color:var(--text)}
+.flip-scene{perspective:1200px;width:100%;min-height:340px;margin-bottom:1.2rem;cursor:pointer}
+.flip-card{position:relative;width:100%;height:340px;transform-style:preserve-3d;transition:none}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:var(--radius);padding:1.8rem;display:flex;flex-direction:column;
+  border:1px solid var(--border);box-shadow:var(--shadow);
+}
+.flip-front{background:var(--card);justify-content:center;align-items:center;text-align:center}
+.flip-back{background:linear-gradient(160deg,#fff,var(--accent-soft));transform:rotateY(180deg);overflow-y:auto}
+.flip-front .word{font-size:2.4rem;font-weight:700;color:var(--accent);letter-spacing:.3px;word-break:break-word}
+.flip-front .type{color:var(--accent2);font-weight:600;margin-top:.3rem;font-size:1rem}
+.flip-front .unit-badge{margin-top:1rem;font-size:.78rem;color:var(--muted);background:rgba(15,23,42,.06);padding:.25rem .7rem;border-radius:999px}
+.flip-front .exam-badge{margin-top:.45rem;font-size:.76rem;font-weight:600;color:#b45309;background:rgba(245,158,11,.18);padding:.22rem .7rem;border-radius:999px}
+.flip-front .hint{margin-top:1.2rem;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.4rem}
+.flip-back .vi{font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:.9rem}
+.flip-back .field{margin-bottom:.7rem;font-size:.93rem}
+.flip-back .field .lbl{display:block;font-size:.72rem;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.15rem}
+.flip-back .field.coll .val{color:var(--accent);font-weight:600}
+.flip-back .field.ex .val{font-style:italic;color:var(--text)}
+.flip-back .field.root .val{font-family:ui-monospace,monospace;font-size:.85rem;color:var(--muted)}
+.flip-actions{display:flex;gap:.7rem}
+.flip-actions .btn{flex:1}
+.flip-end{text-align:center;padding:2.5rem 1.5rem}
+.flip-end .icon-big{width:64px;height:64px;margin:0 auto 1rem;color:var(--accent)}
+.flip-end h3{font-size:1.4rem;margin-bottom:.4rem}
+.flip-end p{color:var(--muted);margin-bottom:1.3rem}
+
+/* ---------- Quiz ---------- */
+.quiz-wrap{max-width:640px;margin:0 auto}
+.quiz-select{text-align:center;padding:2rem 1rem}
+.quiz-select .pill-row{justify-content:center}
+.quiz-hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:.9rem;color:var(--muted)}
+.quiz-hud .score-pill{background:var(--accent2-soft);color:var(--accent2);padding:.25rem .8rem;border-radius:999px;font-weight:600}
+.q-card{padding:1.6rem}
+.q-num{font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;color:var(--accent2);font-weight:600;margin-bottom:.5rem}
+.q-text{font-size:1.18rem;font-weight:600;margin-bottom:1.2rem;line-height:1.5}
+.q-text .blank{color:var(--accent2);font-weight:700;border-bottom:2px solid var(--accent2);padding:0 .3rem}
+.opts{display:flex;flex-direction:column;gap:.6rem}
+.opt{
+  text-align:left;background:var(--card);border:1.5px solid var(--border);border-radius:10px;
+  padding:.8rem 1rem;cursor:pointer;font-family:inherit;font-size:.97rem;color:var(--text);
+  display:flex;align-items:center;gap:.7rem;transition:border-color .15s,background .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt .key{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(15,23,42,.06);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;color:var(--muted)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.opt.correct .key{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft);color:var(--danger)}
+.opt.wrong .key{background:var(--danger);color:#fff}
+.q-feedback{margin-top:1rem;padding:.75rem 1rem;border-radius:10px;font-size:.9rem;display:none}
+.q-feedback.show{display:block}
+.q-feedback.ok{background:var(--ok-soft);color:var(--ok)}
+.q-feedback.no{background:var(--danger-soft);color:var(--danger)}
+.q-next-row{margin-top:1.1rem;display:flex;justify-content:flex-end}
+.quiz-result{text-align:center;padding:2rem 1.2rem}
+.quiz-result .score-circle{
+  width:130px;height:130px;border-radius:50%;margin:0 auto 1rem;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:conic-gradient(var(--accent) calc(var(--pct)*1%), rgba(15,23,42,.08) 0);
+  position:relative;
+}
+.quiz-result .score-circle::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--card)}
+.quiz-result .score-circle .num{position:relative;font-size:2rem;font-weight:700;color:var(--accent);line-height:1}
+.quiz-result .score-circle .den{position:relative;font-size:.8rem;color:var(--muted)}
+.quiz-result h3{font-size:1.4rem;margin-bottom:.3rem}
+.quiz-result .sub{color:var(--muted);margin-bottom:1.3rem}
+.review-list{text-align:left;margin-top:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.review-item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--danger);border-radius:8px;padding:.7rem .9rem;font-size:.88rem}
+.review-item .rq{font-weight:600;margin-bottom:.2rem}
+.review-item .ra{color:var(--ok);font-size:.85rem}
+.review-item .rw{color:var(--danger);font-size:.85rem}
+
+/* ---------- Grammar ---------- */
+.grammar-layout{display:grid;grid-template-columns:300px 1fr;gap:1.2rem;align-items:start}
+.grammar-list{display:flex;flex-direction:column;gap:.4rem}
+.g-item{
+  text-align:left;background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:.75rem 1rem;cursor:pointer;font-family:inherit;font-size:.93rem;color:var(--text);
+  display:flex;align-items:center;gap:.6rem;transition:all .15s;
+}
+.g-item:hover{border-color:var(--accent);color:var(--accent)}
+.g-item.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.g-item .chev{margin-left:auto;color:var(--muted);flex:none}
+.g-item.active .chev{color:var(--accent)}
+.g-detail{padding:1.6rem 1.8rem}
+.g-detail h3{font-size:1.3rem;font-weight:700;margin-bottom:1rem;color:var(--accent)}
+.g-code{
+  background:var(--accent-soft);border:1px solid rgba(41,122,46,.25);border-radius:10px;
+  padding:1rem 1.2rem;margin-bottom:1.1rem;overflow-x:auto;
+  font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.92rem;color:var(--text);
+  white-space:pre-wrap;word-break:break-word;
+}
+.g-field{margin-bottom:.9rem}
+.g-field .lbl{font-size:.75rem;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.25rem;display:flex;align-items:center;gap:.4rem}
+.g-field .lbl svg{width:14px;height:14px}
+.g-field .val{font-size:.95rem}
+.g-field.example .val{font-style:italic;color:var(--accent)}
+.g-raw{white-space:pre-wrap;font-size:.9rem;color:var(--text);background:rgba(15,23,42,.04);padding:1rem;border-radius:10px}
+
+@media (max-width:760px){
+  .header-inner{padding:.7rem .9rem}
+  .brand{font-size:1rem;width:100%}
+  nav.tabs{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:.2rem}
+  .tab-btn{white-space:nowrap}
+  main{padding:1.2rem .9rem 2.5rem}
+  .grammar-layout{grid-template-columns:1fr}
+  .flip-scene,.flip-card{min-height:380px;height:380px}
+  .flip-front .word{font-size:1.9rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="logo" id="brandLogo"></span>
+      <span>Business English B1<small>Study Lab &middot; Units 1, 2, 7, 8</small></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-view="menu" id="tab-menu"></button>
+      <button class="tab-btn" data-view="flashcard" id="tab-flashcard"></button>
+      <button class="tab-btn" data-view="quiz" id="tab-quiz"></button>
+      <button class="tab-btn" data-view="grammar" id="tab-grammar"></button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME / MENU ============ -->
+  <section id="view-menu">
+    <h1 class="view-title">Ôn thi Tiếng Anh trong Kinh Doanh B1</h1>
+    <p class="view-sub">Chọn một unit để bắt đầu. Tiến độ được lưu tự động trên trình duyệt của bạn.</p>
+
+    <div class="card overall" id="overallCard">
+      <div>
+        <div class="big" id="overallPct">0%</div>
+        <div class="label">Tổng tiến độ</div>
+      </div>
+      <div class="pbar"><span id="overallBar"></span></div>
+      <div class="label" id="overallDetail"></div>
+    </div>
+
+    <div class="unit-grid" id="unitGrid"></div>
+
+    <div class="home-actions">
+      <button class="btn btn-ghost" id="resetProgressBtn"></button>
+    </div>
+  </section>
+
+  <!-- ============ FLASHCARD ============ -->
+  <section id="view-flashcard" class="hidden">
+    <h1 class="view-title">Flashcard từ vựng</h1>
+    <p class="view-sub">Nhấp vào thẻ (hoặc nhấn Space) để lật. Đánh dấu "Đã biết" để loại từ khỏi vòng lặp.</p>
+    <div class="flash-wrap">
+      <div class="pill-row" id="flashUnitPills"></div>
+      <div class="pill-row">
+        <button class="pill" id="flashModeToggle"></button>
+      </div>
+      <div id="flashStage"></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="view-quiz" class="hidden">
+    <h1 class="view-title">Quiz tự chấm điểm</h1>
+    <p class="view-sub">Chọn 10 hoặc 20 câu ngẫu nhiên (từ vựng, điền từ, ngữ pháp & giới từ). Feedback ngay sau mỗi câu.</p>
+    <div class="quiz-wrap" id="quizStage"></div>
+  </section>
+
+  <!-- ============ GRAMMAR ============ -->
+  <section id="view-grammar" class="hidden">
+    <h1 class="view-title">Grammar Formula Viewer</h1>
+    <p class="view-sub">Xem các công thức ngữ pháp dạng code, kèm trigger, lưu ý và ví dụ.</p>
+    <div class="grammar-layout">
+      <div class="grammar-list" id="grammarList"></div>
+      <div class="card g-detail" id="grammarDetail"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="appFooter">Business English B1 Study Lab &middot; Units 1, 2, 7, 8 &middot; Business Partner B1 (Pearson, 2018) &amp; Ontap</footer>
+
+<script>
+/*__VOCAB_START__*/
+const VOCAB = [
+  {
+    "unit": 1,
+    "word": "transferable skills",
+    "type": "phr.",
+    "vi": "kỹ năng chuyển giao (dùng cho nhiều công việc)",
+    "coll": "have transferable skills",
+    "ex": "Her transferable skills helped her switch from teaching to corporate training.",
+    "root": "Latin transferre (to carry across)"
+  },
+  {
+    "unit": 1,
+    "word": "think outside the box",
+    "type": "idiom",
+    "vi": "suy nghĩ vượt khuôn khổ",
+    "coll": "can think outside the box",
+    "ex": "A good marketer can think outside the box and find new ideas.",
+    "root": "Old English boc"
+  },
+  {
+    "unit": 1,
+    "word": "can-do attitude",
+    "type": "phr.",
+    "vi": "thái độ tích cực sẵn sàng làm",
+    "coll": "have a can-do attitude",
+    "ex": "Employers value a can-do attitude in new graduates.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "set goals",
+    "type": "v.",
+    "vi": "đặt mục tiêu",
+    "coll": "set realistic goals",
+    "ex": "She sets clear goals at the start of every quarter.",
+    "root": "Old English galan"
+  },
+  {
+    "unit": 1,
+    "word": "critical thinking",
+    "type": "n.",
+    "vi": "tư duy phản biện",
+    "coll": "use critical thinking",
+    "ex": "Critical thinking helps you check information before trusting it.",
+    "root": "Greek kritikos (able to judge)"
+  },
+  {
+    "unit": 1,
+    "word": "determination",
+    "type": "n.",
+    "vi": "sự quyết tâm",
+    "coll": "have a lot of determination",
+    "ex": "His determination helped him pass the driving test after four tries.",
+    "root": "Latin determinare (to bound)"
+  },
+  {
+    "unit": 1,
+    "word": "team player",
+    "type": "n.",
+    "vi": "người biết làm việc nhóm",
+    "coll": "be a real team player",
+    "ex": "She is a real team player and always shares useful ideas with the group.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "integrity",
+    "type": "n.",
+    "vi": "sự chính trực",
+    "coll": "show / have integrity",
+    "ex": "He showed integrity by admitting his mistake to the manager.",
+    "root": "Latin integer (whole, complete)"
+  },
+  {
+    "unit": 1,
+    "word": "adaptability",
+    "type": "n.",
+    "vi": "khả năng thích ứng",
+    "coll": "show adaptability",
+    "ex": "Adaptability is the key quality in fast-changing industries.",
+    "root": "Latin adaptare (to fit)"
+  },
+  {
+    "unit": 1,
+    "word": "adaptable",
+    "type": "adj.",
+    "vi": "dễ thích ứng",
+    "coll": "be highly adaptable",
+    "ex": "The team became more adaptable after the budget was cut by 40 percent.",
+    "root": "Latin adaptare"
+  },
+  {
+    "unit": 1,
+    "word": "motivation",
+    "type": "n.",
+    "vi": "động lực",
+    "coll": "lack / have motivation",
+    "ex": "Motivated staff work harder and stay longer in a company.",
+    "root": "Latin movere (to move)"
+  },
+  {
+    "unit": 1,
+    "word": "motivated",
+    "type": "adj.",
+    "vi": "có động lực",
+    "coll": "be highly motivated",
+    "ex": "A motivated graduate learns quickly on the job and gets promoted.",
+    "root": "Latin movere"
+  },
+  {
+    "unit": 1,
+    "word": "confident",
+    "type": "adj.",
+    "vi": "tự tin",
+    "coll": "be confident but not arrogant",
+    "ex": "Be confident but not arrogant in a job interview.",
+    "root": "Latin fidere (to trust)"
+  },
+  {
+    "unit": 1,
+    "word": "confidence",
+    "type": "n.",
+    "vi": "sự tự tin",
+    "coll": "have confidence in",
+    "ex": "She has great confidence in her design and coding skills.",
+    "root": "Latin fidere"
+  },
+  {
+    "unit": 1,
+    "word": "enthusiasm",
+    "type": "n.",
+    "vi": "sự nhiệt tình",
+    "coll": "show enthusiasm for",
+    "ex": "Her enthusiasm impressed the interview panel and she got the job.",
+    "root": "Greek enthousiasmos"
+  },
+  {
+    "unit": 1,
+    "word": "enthusiastic",
+    "type": "adj.",
+    "vi": "nhiệt tình",
+    "coll": "be enthusiastic about",
+    "ex": "He is enthusiastic about renewable energy and green technology.",
+    "root": "Greek enthousiasmos"
+  },
+  {
+    "unit": 1,
+    "word": "dependability",
+    "type": "n.",
+    "vi": "sự đáng tin cậy",
+    "coll": "value dependability",
+    "ex": "Dependability means you are never late and rarely off sick.",
+    "root": "Latin dependere (to hang from)"
+  },
+  {
+    "unit": 1,
+    "word": "reliable",
+    "type": "adj.",
+    "vi": "đáng tin cậy",
+    "coll": "a reliable employee / supplier",
+    "ex": "Japanese car makers have a reputation for reliable products.",
+    "root": "Latin religare (to bind)"
+  },
+  {
+    "unit": 1,
+    "word": "resourceful",
+    "type": "adj.",
+    "vi": "khéo léo, biết tận dụng nguồn lực",
+    "coll": "be resourceful",
+    "ex": "A resourceful worker finds solutions even with little money.",
+    "root": "Latin surgere (to rise)"
+  },
+  {
+    "unit": 1,
+    "word": "independence",
+    "type": "n.",
+    "vi": "sự độc lập",
+    "coll": "give sb independence",
+    "ex": "The job gives me a lot of independence to make my own decisions.",
+    "root": "Latin pendere (to hang)"
+  },
+  {
+    "unit": 1,
+    "word": "independent",
+    "type": "adj.",
+    "vi": "độc lập",
+    "coll": "work independently",
+    "ex": "An independent worker does not need constant supervision.",
+    "root": "Latin pendere"
+  },
+  {
+    "unit": 1,
+    "word": "passion",
+    "type": "n.",
+    "vi": "đam mê",
+    "coll": "have a passion for",
+    "ex": "Follow your passion but also think about long-term job security.",
+    "root": "Latin passio (suffering)"
+  },
+  {
+    "unit": 1,
+    "word": "passionate",
+    "type": "adj.",
+    "vi": "đam mê",
+    "coll": "be passionate about",
+    "ex": "She is passionate about training and developing new staff.",
+    "root": "Latin passio"
+  },
+  {
+    "unit": 1,
+    "word": "ambition",
+    "type": "n.",
+    "vi": "tham vọng",
+    "coll": "have the ambition to",
+    "ex": "He has the ambition to reach a senior management role.",
+    "root": "Latin ambire (to go around)"
+  },
+  {
+    "unit": 1,
+    "word": "ambitious",
+    "type": "adj.",
+    "vi": "có tham vọng",
+    "coll": "be ambitious",
+    "ex": "We want someone ambitious to lead the new sales team.",
+    "root": "Latin ambire"
+  },
+  {
+    "unit": 1,
+    "word": "organised",
+    "type": "adj.",
+    "vi": "có tổ chức, ngăn nắp",
+    "coll": "be well organised",
+    "ex": "An organised assistant keeps the manager on schedule every day.",
+    "root": "Greek organon (tool)"
+  },
+  {
+    "unit": 1,
+    "word": "flexible",
+    "type": "adj.",
+    "vi": "linh hoạt",
+    "coll": "be flexible about",
+    "ex": "Flexible workers can adjust quickly to new systems and procedures.",
+    "root": "Latin flectere (to bend)"
+  },
+  {
+    "unit": 1,
+    "word": "flexibility",
+    "type": "n.",
+    "vi": "sự linh hoạt",
+    "coll": "show flexibility",
+    "ex": "We need more flexibility in the way we organise remote work.",
+    "root": "Latin flectere"
+  },
+  {
+    "unit": 1,
+    "word": "authentic",
+    "type": "adj.",
+    "vi": "chân thực, thật",
+    "coll": "be authentic",
+    "ex": "Be authentic on your profile and do not invent work experience.",
+    "root": "Greek authentikos (real)"
+  },
+  {
+    "unit": 1,
+    "word": "honesty",
+    "type": "n.",
+    "vi": "sự trung thực",
+    "coll": "value honesty",
+    "ex": "Honesty and integrity are personal qualities recruiters value.",
+    "root": "Latin honestus (honourable)"
+  },
+  {
+    "unit": 1,
+    "word": "apply for a job",
+    "type": "phr.",
+    "vi": "ứng tuyển công việc",
+    "coll": "apply for a job / apply to a company",
+    "ex": "You should apply for a job that matches your skills and interests.",
+    "root": "Latin plicare (to fold)"
+  },
+  {
+    "unit": 1,
+    "word": "CV (résumé)",
+    "type": "n.",
+    "vi": "sơ yếu lý lịch",
+    "coll": "send in a CV",
+    "ex": "Send your CV and a short cover letter to the HR department.",
+    "root": "Latin curriculum vitae"
+  },
+  {
+    "unit": 1,
+    "word": "recruiter",
+    "type": "n.",
+    "vi": "nhà tuyển dụng",
+    "coll": "meet a recruiter",
+    "ex": "The recruiter shortlisted five candidates for the second interview.",
+    "root": "Latin recrescere (to grow again)"
+  },
+  {
+    "unit": 1,
+    "word": "employer",
+    "type": "n.",
+    "vi": "người sử dụng lao động",
+    "coll": "a prospective employer",
+    "ex": "Employers look at the person behind the CV, not just the skills.",
+    "root": "Latin implicare (to involve)"
+  },
+  {
+    "unit": 1,
+    "word": "employee",
+    "type": "n.",
+    "vi": "nhân viên",
+    "coll": "a full-time employee",
+    "ex": "The small company has 145 employees across Europe.",
+    "root": "Latin implicare"
+  },
+  {
+    "unit": 1,
+    "word": "candidate",
+    "type": "n.",
+    "vi": "ứng viên",
+    "coll": "a strong candidate",
+    "ex": "She was the strongest candidate and got the job offer.",
+    "root": "Latin candidus (white, toga of candidates)"
+  },
+  {
+    "unit": 1,
+    "word": "graduate",
+    "type": "n.",
+    "vi": "sinh viên mới tốt nghiệp",
+    "coll": "a recent graduate",
+    "ex": "He is a recent graduate from a business school in Krakow.",
+    "root": "Latin gradus (step)"
+  },
+  {
+    "unit": 1,
+    "word": "internship",
+    "type": "n.",
+    "vi": "kỳ thực tập",
+    "coll": "do / complete an internship",
+    "ex": "She completed an internship at a medical supplies company in Japan.",
+    "root": "Latin internus (inner)"
+  },
+  {
+    "unit": 1,
+    "word": "intern",
+    "type": "n.",
+    "vi": "thực tập sinh",
+    "coll": "an intern",
+    "ex": "The intern impressed the team and received a full-time contract.",
+    "root": "Latin internus"
+  },
+  {
+    "unit": 1,
+    "word": "job interview",
+    "type": "n.",
+    "vi": "cuộc phỏng vấn",
+    "coll": "have / attend a job interview",
+    "ex": "Wear formal clothes and arrive early to a job interview.",
+    "root": "Latin videre (to see)"
+  },
+  {
+    "unit": 1,
+    "word": "job description",
+    "type": "n.",
+    "vi": "mô tả công việc",
+    "coll": "read the job description",
+    "ex": "The job description lists three to five key responsibilities.",
+    "root": "Latin describere (to write down)"
+  },
+  {
+    "unit": 1,
+    "word": "networking",
+    "type": "n.",
+    "vi": "xây dựng quan hệ nghề nghiệp",
+    "coll": "do networking / a networking event",
+    "ex": "Networking at a careers event helps you meet useful recruiters.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "online profile",
+    "type": "n.",
+    "vi": "hồ sơ trực tuyến",
+    "coll": "update your online profile",
+    "ex": "Add real examples of your work to your online profile.",
+    "root": "Latin pro + filum (thread)"
+  },
+  {
+    "unit": 1,
+    "word": "build rapport",
+    "type": "phr.",
+    "vi": "xây dựng sự gắn kết, đồng cảm",
+    "coll": "build rapport with sb",
+    "ex": "Build rapport by asking simple questions about travel or food.",
+    "root": "French rapporter (to bring back)"
+  },
+  {
+    "unit": 1,
+    "word": "careers advice",
+    "type": "n.",
+    "vi": "tư vấn nghề nghiệp",
+    "coll": "give / get careers advice",
+    "ex": "The radio host gave careers advice on improving an online profile.",
+    "root": "Latin advisare (to consider)"
+  },
+  {
+    "unit": 1,
+    "word": "career",
+    "type": "n.",
+    "vi": "sự nghiệp",
+    "coll": "build / pursue a career",
+    "ex": "Choose a career that matches your interests and practical needs.",
+    "root": "Latin carrus (cart, wheeled path)"
+  },
+  {
+    "unit": 1,
+    "word": "hard-working",
+    "type": "adj.",
+    "vi": "chăm chỉ",
+    "coll": "a hard-working employee",
+    "ex": "Do not just say you are hard-working, show a real example.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "skill",
+    "type": "n.",
+    "vi": "kỹ năng",
+    "coll": "a transferable / practical skill",
+    "ex": "Being good with numbers is a useful skill in finance and accounting.",
+    "root": "Old Norse skil (distinction)"
+  },
+  {
+    "unit": 1,
+    "word": "personal quality",
+    "type": "n.",
+    "vi": "phẩm chất cá nhân",
+    "coll": "a valuable personal quality",
+    "ex": "Reliability and honesty are personal qualities employers value.",
+    "root": "Latin qualis (of what kind)"
+  },
+  {
+    "unit": 1,
+    "word": "problem-solving",
+    "type": "n.",
+    "vi": "giải quyết vấn đề",
+    "coll": "good at problem-solving",
+    "ex": "He is good at problem-solving even under high pressure.",
+    "root": "Latin solvere (to loosen)"
+  },
+  {
+    "unit": 2,
+    "word": "sector",
+    "type": "n.",
+    "vi": "ngành, lĩnh vực kinh tế",
+    "coll": "the service / manufacturing sector",
+    "ex": "The service sector accounts for three quarters of Japan economy.",
+    "root": "Latin secare (to cut)"
+  },
+  {
+    "unit": 2,
+    "word": "industry",
+    "type": "n.",
+    "vi": "ngành công nghiệp",
+    "coll": "the automotive / electronics industry",
+    "ex": "Japan is well known for its strong electronics industry.",
+    "root": "Latin industria (diligence)"
+  },
+  {
+    "unit": 2,
+    "word": "primary sector",
+    "type": "phr.",
+    "vi": "khu vực sơ cấp (nông nghiệp, khai khoáng)",
+    "coll": "the primary sector",
+    "ex": "Agriculture, fishing and mining belong to the primary sector.",
+    "root": "Latin primus (first)"
+  },
+  {
+    "unit": 2,
+    "word": "secondary sector",
+    "type": "phr.",
+    "vi": "khu vực thứ cấp (chế tạo)",
+    "coll": "the secondary sector",
+    "ex": "Manufacturing and construction are part of the secondary sector.",
+    "root": "Latin secundus (second)"
+  },
+  {
+    "unit": 2,
+    "word": "tertiary sector",
+    "type": "phr.",
+    "vi": "khu vực thứ ba (dịch vụ)",
+    "coll": "the tertiary sector",
+    "ex": "Banking, retail and tourism are in the tertiary sector.",
+    "root": "Latin tertius (third)"
+  },
+  {
+    "unit": 2,
+    "word": "agriculture",
+    "type": "n.",
+    "vi": "nông nghiệp",
+    "coll": "agriculture and fishing",
+    "ex": "Agriculture includes animal farming and growing crops.",
+    "root": "Latin ager (field) + colere (to cultivate)"
+  },
+  {
+    "unit": 2,
+    "word": "agricultural",
+    "type": "adj.",
+    "vi": "thuộc nông nghiệp",
+    "coll": "agricultural products",
+    "ex": "The country exports agricultural products to the European market.",
+    "root": "Latin ager"
+  },
+  {
+    "unit": 2,
+    "word": "manufacturing",
+    "type": "n.",
+    "vi": "sản xuất, chế tạo",
+    "coll": "the manufacturing industry",
+    "ex": "We make furniture in our factory, so we work in manufacturing.",
+    "root": "Latin manu (hand) + facere (to make)"
+  },
+  {
+    "unit": 2,
+    "word": "automotive",
+    "type": "adj.",
+    "vi": "thuộc ô tô",
+    "coll": "the automotive industry",
+    "ex": "The Japanese automotive industry sells reliable vehicles worldwide.",
+    "root": "Greek autos (self) + Latin motivus (moving)"
+  },
+  {
+    "unit": 2,
+    "word": "retail",
+    "type": "n.",
+    "vi": "bán lẻ",
+    "coll": "the retail industry",
+    "ex": "That supermarket chain is one of the most successful in retail.",
+    "root": "French retailler (to cut again)"
+  },
+  {
+    "unit": 2,
+    "word": "retailer",
+    "type": "n.",
+    "vi": "nhà bán lẻ",
+    "coll": "a major retailer",
+    "ex": "The retailer opened twenty new stores in shopping centres.",
+    "root": "French retailler"
+  },
+  {
+    "unit": 2,
+    "word": "financial services",
+    "type": "phr.",
+    "vi": "dịch vụ tài chính",
+    "coll": "work in financial services",
+    "ex": "She works in financial services at a large credit card company.",
+    "root": "Latin finis (end, limit)"
+  },
+  {
+    "unit": 2,
+    "word": "extraction",
+    "type": "n.",
+    "vi": "sự khai thác (tài nguyên)",
+    "coll": "extraction of raw materials",
+    "ex": "Coal mining and oil and gas drilling are part of extraction.",
+    "root": "Latin extrahere (to draw out)"
+  },
+  {
+    "unit": 2,
+    "word": "extract",
+    "type": "v.",
+    "vi": "khai thác, trích xuất",
+    "coll": "extract raw materials",
+    "ex": "They extract natural gas from under the sea bed.",
+    "root": "Latin extrahere"
+  },
+  {
+    "unit": 2,
+    "word": "economy",
+    "type": "n.",
+    "vi": "nền kinh tế",
+    "coll": "a free-market economy",
+    "ex": "Japan has the third largest economy in the world today.",
+    "root": "Greek oikonomia (household management)"
+  },
+  {
+    "unit": 2,
+    "word": "economic",
+    "type": "adj.",
+    "vi": "thuộc kinh tế",
+    "coll": "economic growth / economic output",
+    "ex": "Economic output rose by two percent in the last quarter.",
+    "root": "Greek oikonomia"
+  },
+  {
+    "unit": 2,
+    "word": "economical",
+    "type": "adj.",
+    "vi": "tiết kiệm",
+    "coll": "an economical car / process",
+    "ex": "A hybrid car is more economical than a traditional petrol car.",
+    "root": "Greek oikonomia"
+  },
+  {
+    "unit": 2,
+    "word": "industrial",
+    "type": "adj.",
+    "vi": "công nghiệp",
+    "coll": "an industrial nation",
+    "ex": "Japan recovered from the war to become a leading industrial power.",
+    "root": "Latin industria"
+  },
+  {
+    "unit": 2,
+    "word": "industrialised",
+    "type": "adj.",
+    "vi": "đã công nghiệp hóa",
+    "coll": "an industrialised country",
+    "ex": "Industrialised nations produce more greenhouse gases per person.",
+    "root": "Latin industria"
+  },
+  {
+    "unit": 2,
+    "word": "free-market economy",
+    "type": "phr.",
+    "vi": "kinh tế thị trường tự do",
+    "coll": "a free-market economy",
+    "ex": "A free-market economy encourages competition and innovation.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "service sector",
+    "type": "phr.",
+    "vi": "khu vực dịch vụ",
+    "coll": "the service sector",
+    "ex": "The service sector includes finance, tourism, retail and transport.",
+    "root": "Latin servire (to serve)"
+  },
+  {
+    "unit": 2,
+    "word": "consumer",
+    "type": "n.",
+    "vi": "người tiêu dùng",
+    "coll": "consumer goods / consumer demand",
+    "ex": "Consumers want cars that are cheap, reliable and green.",
+    "root": "Latin consumere (to take up)"
+  },
+  {
+    "unit": 2,
+    "word": "consumption",
+    "type": "n.",
+    "vi": "sự tiêu thụ",
+    "coll": "energy consumption",
+    "ex": "Energy consumption rises every winter when heating starts.",
+    "root": "Latin consumere"
+  },
+  {
+    "unit": 2,
+    "word": "domestic",
+    "type": "adj.",
+    "vi": "trong nước, nội địa",
+    "coll": "the domestic market",
+    "ex": "Domestic car makers in the USA lost market share to imports.",
+    "root": "Latin domus (house)"
+  },
+  {
+    "unit": 2,
+    "word": "global",
+    "type": "adj.",
+    "vi": "toàn cầu",
+    "coll": "global players / global brands",
+    "ex": "Many Japanese banks and car firms are global players.",
+    "root": "Latin globus (ball)"
+  },
+  {
+    "unit": 2,
+    "word": "market share",
+    "type": "n.",
+    "vi": "thị phần",
+    "coll": "gain / lose market share",
+    "ex": "Cheap reliable cars helped Japanese exporters gain market share.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "exporter",
+    "type": "n.",
+    "vi": "nhà xuất khẩu",
+    "coll": "a successful exporter",
+    "ex": "In the 1970s Japan became an aggressive and successful exporter.",
+    "root": "Latin portare (to carry)"
+  },
+  {
+    "unit": 2,
+    "word": "export",
+    "type": "v.",
+    "vi": "xuất khẩu",
+    "coll": "export goods to",
+    "ex": "Germany exports high-quality cars and machinery worldwide.",
+    "root": "Latin ex (out) + portare"
+  },
+  {
+    "unit": 2,
+    "word": "importer",
+    "type": "n.",
+    "vi": "nhà nhập khẩu",
+    "coll": "a major importer",
+    "ex": "The country is a major importer of oil and natural gas.",
+    "root": "Latin portare"
+  },
+  {
+    "unit": 2,
+    "word": "import",
+    "type": "v.",
+    "vi": "nhập khẩu",
+    "coll": "import raw materials",
+    "ex": "We import coffee beans from Brazil and Colombia.",
+    "root": "Latin in (into) + portare"
+  },
+  {
+    "unit": 2,
+    "word": "innovation",
+    "type": "n.",
+    "vi": "sự đổi mới",
+    "coll": "technological innovation",
+    "ex": "Innovation in robots made Japanese car factories very efficient.",
+    "root": "Latin novus (new)"
+  },
+  {
+    "unit": 2,
+    "word": "innovative",
+    "type": "adj.",
+    "vi": "đổi mới, sáng tạo",
+    "coll": "an innovative product",
+    "ex": "Sony released innovative products such as the Walkman.",
+    "root": "Latin novus"
+  },
+  {
+    "unit": 2,
+    "word": "innovate",
+    "type": "v.",
+    "vi": "đổi mới",
+    "coll": "continue to innovate",
+    "ex": "Japanese automakers continue to innovate with electric vehicles.",
+    "root": "Latin novus"
+  },
+  {
+    "unit": 2,
+    "word": "breakthrough",
+    "type": "n.",
+    "vi": "đột phá",
+    "coll": "a real / major breakthrough",
+    "ex": "The Nissan Leaf was a real breakthrough in mass-market electric cars.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "pioneer",
+    "type": "v.",
+    "vi": "đi tiên phong",
+    "coll": "pioneer a technology",
+    "ex": "They pioneered the use of industrial robots on assembly lines.",
+    "root": "French pionnier (foot soldier)"
+  },
+  {
+    "unit": 2,
+    "word": "reputation",
+    "type": "n.",
+    "vi": "danh tiếng",
+    "coll": "have a reputation for",
+    "ex": "Japanese manufacturers have a reputation for high quality.",
+    "root": "Latin reputare (to count over)"
+  },
+  {
+    "unit": 2,
+    "word": "high-quality",
+    "type": "adj.",
+    "vi": "chất lượng cao",
+    "coll": "high-quality vehicles",
+    "ex": "They produce high-quality, innovative and reliable vehicles.",
+    "root": "Latin qualis (of what kind)"
+  },
+  {
+    "unit": 2,
+    "word": "efficiently",
+    "type": "adv.",
+    "vi": "một cách hiệu quả",
+    "coll": "work / produce efficiently",
+    "ex": "Robots enabled the factory to produce cars efficiently and cheaply.",
+    "root": "Latin efficere (to effect)"
+  },
+  {
+    "unit": 2,
+    "word": "efficiency",
+    "type": "n.",
+    "vi": "hiệu quả",
+    "coll": "improve efficiency",
+    "ex": "The new logistics system improved efficiency by twenty percent.",
+    "root": "Latin efficere"
+  },
+  {
+    "unit": 2,
+    "word": "mass-market",
+    "type": "adj.",
+    "vi": "thuộc thị trường đại chúng",
+    "coll": "a mass-market product",
+    "ex": "The Toyota Prius became the best-selling mass-market hybrid car.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "luxury goods",
+    "type": "phr.",
+    "vi": "hàng xa xỉ",
+    "coll": "sell / produce luxury goods",
+    "ex": "France and Italy are world famous for luxury goods and fashion.",
+    "root": "Latin luxus (excess)"
+  },
+  {
+    "unit": 2,
+    "word": "renewable energy",
+    "type": "phr.",
+    "vi": "năng lượng tái tạo",
+    "coll": "renewable energy sources",
+    "ex": "Solar and wind power are clean renewable energy sources.",
+    "root": "Latin renovare (to renew)"
+  },
+  {
+    "unit": 2,
+    "word": "fossil fuel",
+    "type": "n.",
+    "vi": "nhiên liệu hóa thạch",
+    "coll": "burn fossil fuels",
+    "ex": "Burning fossil fuels such as coal and oil causes global warming.",
+    "root": "Latin fodere (to dig)"
+  },
+  {
+    "unit": 2,
+    "word": "solar panel",
+    "type": "n.",
+    "vi": "tấm pin mặt trời",
+    "coll": "install solar panels",
+    "ex": "Solar panels turn sunlight into electricity for the factory.",
+    "root": "Latin sol (sun)"
+  },
+  {
+    "unit": 2,
+    "word": "greenhouse gas",
+    "type": "n.",
+    "vi": "khí nhà kính",
+    "coll": "reduce greenhouse gases",
+    "ex": "Cars and factories produce greenhouse gases that warm the planet.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "global warming",
+    "type": "phr.",
+    "vi": "nóng lên toàn cầu",
+    "coll": "fight / reduce global warming",
+    "ex": "Electric cars help companies reduce global warming and emissions.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "climate change",
+    "type": "phr.",
+    "vi": "biến đổi khí hậu",
+    "coll": "tackle / fight climate change",
+    "ex": "Companies invest in green technology to fight climate change.",
+    "root": "Greek klima (region)"
+  },
+  {
+    "unit": 2,
+    "word": "sustainable",
+    "type": "adj.",
+    "vi": "bền vững",
+    "coll": "sustainable mobility / growth",
+    "ex": "The electric car is a solution for sustainable urban mobility.",
+    "root": "Latin sustinere (to hold up)"
+  },
+  {
+    "unit": 2,
+    "word": "sustainability",
+    "type": "n.",
+    "vi": "sự bền vững",
+    "coll": "aim for sustainability",
+    "ex": "Sustainability means meeting today's needs without harming the future.",
+    "root": "Latin sustinere"
+  },
+  {
+    "unit": 2,
+    "word": "account for",
+    "type": "phr. v.",
+    "vi": "chiếm (tỷ lệ phần trăm)",
+    "coll": "account for (a percentage)",
+    "ex": "The service sector accounts for 75 percent of total economic output.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "customer service",
+    "type": "n.",
+    "vi": "dịch vụ khách hàng",
+    "coll": "work in customer service",
+    "ex": "Good customer service builds loyalty and encourages repeat purchases.",
+    "root": "Latin consuescere (to become familiar)"
+  },
+  {
+    "unit": 7,
+    "word": "customer",
+    "type": "n.",
+    "vi": "khách hàng",
+    "coll": "a regular / loyal customer",
+    "ex": "The customer complained about a late and incorrect delivery.",
+    "root": "Latin consuescere"
+  },
+  {
+    "unit": 7,
+    "word": "complaint",
+    "type": "n.",
+    "vi": "lời khiếu nại",
+    "coll": "make / file a complaint",
+    "ex": "When a customer is unhappy with a product they may make a complaint.",
+    "root": "Latin plangere (to lament)"
+  },
+  {
+    "unit": 7,
+    "word": "complain",
+    "type": "v.",
+    "vi": "phàn nàn, khiếu nại",
+    "coll": "complain about / complain to",
+    "ex": "Nearly every time she travelled she complained about something.",
+    "root": "Latin plangere"
+  },
+  {
+    "unit": 7,
+    "word": "complain about",
+    "type": "phr.",
+    "vi": "phàn nàn về (vấn đề)",
+    "coll": "complain about sth to sb",
+    "ex": "Customers complain about poor service on company forums.",
+    "root": "Latin plangere"
+  },
+  {
+    "unit": 7,
+    "word": "complain to",
+    "type": "phr.",
+    "vi": "khiếu nại với (ai)",
+    "coll": "complain to the manager",
+    "ex": "He complained to the manager and received a full refund.",
+    "root": "Latin plangere"
+  },
+  {
+    "unit": 7,
+    "word": "respond",
+    "type": "v.",
+    "vi": "phản hồi, trả lời",
+    "coll": "respond promptly to",
+    "ex": "Staff should respond to customer concerns quickly and politely.",
+    "root": "Latin respondere (to answer)"
+  },
+  {
+    "unit": 7,
+    "word": "response",
+    "type": "n.",
+    "vi": "câu trả lời, phản hồi",
+    "coll": "a quick / positive response",
+    "ex": "A quick response shows that you care about the customer.",
+    "root": "Latin respondere"
+  },
+  {
+    "unit": 7,
+    "word": "promptly",
+    "type": "adv.",
+    "vi": "nhanh chóng, kịp thời",
+    "coll": "respond / deal promptly",
+    "ex": "If a customer asks for help, staff should respond promptly.",
+    "root": "Latin promptus (ready, at hand)"
+  },
+  {
+    "unit": 7,
+    "word": "polite",
+    "type": "adj.",
+    "vi": "lịch sự",
+    "coll": "be polite and courteous",
+    "ex": "Always be polite even when the customer is angry and rude.",
+    "root": "Latin politus (polished)"
+  },
+  {
+    "unit": 7,
+    "word": "courteous",
+    "type": "adj.",
+    "vi": "lịch sự, kính cẩn",
+    "coll": "be courteous to",
+    "ex": "A courteous representative can calm an unhappy customer.",
+    "root": "Latin curialis (courtly)"
+  },
+  {
+    "unit": 7,
+    "word": "empathy",
+    "type": "n.",
+    "vi": "sự đồng cảm",
+    "coll": "show / have empathy",
+    "ex": "The ability to understand and share a customer's feelings is empathy.",
+    "root": "Greek en (in) + pathos (feeling)"
+  },
+  {
+    "unit": 7,
+    "word": "empathetic",
+    "type": "adj.",
+    "vi": "có lòng đồng cảm",
+    "coll": "be empathetic",
+    "ex": "An empathetic listener makes customers feel understood and valued.",
+    "root": "Greek pathos"
+  },
+  {
+    "unit": 7,
+    "word": "exceed expectations",
+    "type": "phr.",
+    "vi": "vượt ngoài mong đợi",
+    "coll": "exceed customer expectations",
+    "ex": "The premium service tries to exceed customer expectations every time.",
+    "root": "Latin excedere (to go out)"
+  },
+  {
+    "unit": 7,
+    "word": "customer retention",
+    "type": "n.",
+    "vi": "giữ chân khách hàng",
+    "coll": "improve customer retention",
+    "ex": "Loyalty programmes and discounts improve customer retention.",
+    "root": "Latin retinere (to hold back)"
+  },
+  {
+    "unit": 7,
+    "word": "customer loyalty",
+    "type": "n.",
+    "vi": "lòng trung thành của khách hàng",
+    "coll": "build customer loyalty",
+    "ex": "Good service builds customer loyalty and repeat purchases.",
+    "root": "Latin lex (law, bond)"
+  },
+  {
+    "unit": 7,
+    "word": "loyalty",
+    "type": "n.",
+    "vi": "sự trung thành",
+    "coll": "brand loyalty",
+    "ex": "Reward repeat customers with special gifts to build loyalty.",
+    "root": "Latin lex"
+  },
+  {
+    "unit": 7,
+    "word": "customer journey",
+    "type": "n.",
+    "vi": "hành trình khách hàng",
+    "coll": "the customer journey",
+    "ex": "The customer journey covers first contact through to after-sales support.",
+    "root": "Latin diurnus (daily)"
+  },
+  {
+    "unit": 7,
+    "word": "repeat purchase",
+    "type": "n.",
+    "vi": "việc mua lại, mua lặp lại",
+    "coll": "encourage repeat purchases",
+    "ex": "A loyalty card encourages repeat purchases and higher spending.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "dissatisfied",
+    "type": "adj.",
+    "vi": "không hài lòng",
+    "coll": "a dissatisfied customer",
+    "ex": "Dissatisfied customers can easily share negative experiences online.",
+    "root": "Latin satisfacere (to satisfy)"
+  },
+  {
+    "unit": 7,
+    "word": "satisfied",
+    "type": "adj.",
+    "vi": "hài lòng",
+    "coll": "be satisfied with",
+    "ex": "The customer was satisfied with the replacement we sent.",
+    "root": "Latin satisfacere"
+  },
+  {
+    "unit": 7,
+    "word": "satisfaction",
+    "type": "n.",
+    "vi": "sự hài lòng",
+    "coll": "customer satisfaction",
+    "ex": "We measure customer satisfaction with a short online survey.",
+    "root": "Latin satisfacere"
+  },
+  {
+    "unit": 7,
+    "word": "premium service",
+    "type": "n.",
+    "vi": "dịch vụ cao cấp",
+    "coll": "offer premium service",
+    "ex": "Our premium service offers customers extra quality and features.",
+    "root": "Latin praemium (reward)"
+  },
+  {
+    "unit": 7,
+    "word": "no-frills",
+    "type": "adj.",
+    "vi": "cơ bản, không cầu kỳ",
+    "coll": "a no-frills service",
+    "ex": "A no-frills airline sells cheap tickets without free meals or baggage.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "priority",
+    "type": "n.",
+    "vi": "sự ưu tiên",
+    "coll": "give priority to",
+    "ex": "Give priority to customers with urgent and serious problems.",
+    "root": "Latin prior (former)"
+  },
+  {
+    "unit": 7,
+    "word": "priority boarding",
+    "type": "phr.",
+    "vi": "lên máy bay ưu tiên",
+    "coll": "offer priority boarding",
+    "ex": "Business class and gold card passengers get priority boarding.",
+    "root": "Latin prior"
+  },
+  {
+    "unit": 7,
+    "word": "personal attention",
+    "type": "n.",
+    "vi": "sự chăm sóc cá nhân",
+    "coll": "give personal attention",
+    "ex": "Small hotels give more personal attention than large hotel chains.",
+    "root": "Latin attendere (to stretch toward)"
+  },
+  {
+    "unit": 7,
+    "word": "apologetic",
+    "type": "adj.",
+    "vi": "biết lỗi, ăn năn",
+    "coll": "be apologetic about",
+    "ex": "They were apologetic about the mistake and gave us a free flight.",
+    "root": "Greek apologia (speaking in defence)"
+  },
+  {
+    "unit": 7,
+    "word": "apologise",
+    "type": "v.",
+    "vi": "xin lỗi",
+    "coll": "apologise for a mistake",
+    "ex": "Always apologise sincerely when your company is clearly at fault.",
+    "root": "Greek apologia"
+  },
+  {
+    "unit": 7,
+    "word": "apology",
+    "type": "n.",
+    "vi": "lời xin lỗi",
+    "coll": "make / offer an apology",
+    "ex": "He made a formal apology for the late and damaged delivery.",
+    "root": "Greek apologia"
+  },
+  {
+    "unit": 7,
+    "word": "refund",
+    "type": "n./v.",
+    "vi": "hoàn tiền",
+    "coll": "give / offer a refund",
+    "ex": "The company agreed to refund customers' money within three days.",
+    "root": "Latin fundere (to pour)"
+  },
+  {
+    "unit": 7,
+    "word": "compensation",
+    "type": "n.",
+    "vi": "sự bồi thường",
+    "coll": "claim / offer compensation",
+    "ex": "She claimed compensation for the goods that arrived damaged.",
+    "root": "Latin pensare (to weigh)"
+  },
+  {
+    "unit": 7,
+    "word": "compensate",
+    "type": "v.",
+    "vi": "bồi thường",
+    "coll": "compensate sb for sth",
+    "ex": "We compensated the customer with a twenty percent discount voucher.",
+    "root": "Latin pensare"
+  },
+  {
+    "unit": 7,
+    "word": "resolve",
+    "type": "v.",
+    "vi": "giải quyết (vấn đề, khiếu nại)",
+    "coll": "resolve a complaint",
+    "ex": "We try to resolve every customer complaint within 48 hours.",
+    "root": "Latin solvere (to loosen)"
+  },
+  {
+    "unit": 7,
+    "word": "resolution",
+    "type": "n.",
+    "vi": "sự giải quyết",
+    "coll": "reach a resolution",
+    "ex": "Both sides finally reached a satisfactory resolution.",
+    "root": "Latin solvere"
+  },
+  {
+    "unit": 7,
+    "word": "solution",
+    "type": "n.",
+    "vi": "giải pháp",
+    "coll": "find / come up with a solution",
+    "ex": "Let me speak to my manager and try to find a solution.",
+    "root": "Latin solvere"
+  },
+  {
+    "unit": 7,
+    "word": "solve",
+    "type": "v.",
+    "vi": "giải quyết",
+    "coll": "solve a problem",
+    "ex": "We solved the customer's problem by sending a free replacement.",
+    "root": "Latin solvere"
+  },
+  {
+    "unit": 7,
+    "word": "issue",
+    "type": "n.",
+    "vi": "vấn đề phát sinh",
+    "coll": "deal with / raise an issue",
+    "ex": "There is an issue with your order, it will arrive one week late.",
+    "root": "Latin exire (to go out)"
+  },
+  {
+    "unit": 7,
+    "word": "concern",
+    "type": "n.",
+    "vi": "mối quan ngại",
+    "coll": "raise / express a concern",
+    "ex": "The customer raised a concern about the product's safety features.",
+    "root": "Latin cernere (to sift)"
+  },
+  {
+    "unit": 7,
+    "word": "deal with",
+    "type": "phr. v.",
+    "vi": "xử lý, đối phó",
+    "coll": "deal with angry customers",
+    "ex": "Training programmes help staff deal with angry customers calmly.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "handle",
+    "type": "v.",
+    "vi": "xử lý (tình huống, khiếu nại)",
+    "coll": "handle a complaint well",
+    "ex": "Your staff handled the problem very quickly and professionally.",
+    "root": "Old English handlian (to touch)"
+  },
+  {
+    "unit": 7,
+    "word": "turn failure into success",
+    "type": "idiom",
+    "vi": "biến thất bại thành thành công",
+    "coll": "turn a complaint into success",
+    "ex": "Good service recovery can turn failure into success and win back trust.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "after-sales support",
+    "type": "n.",
+    "vi": "hỗ trợ sau bán hàng",
+    "coll": "offer after-sales support",
+    "ex": "The full customer journey includes after-sales support and returns.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "competitive advantage",
+    "type": "n.",
+    "vi": "lợi thế cạnh tranh",
+    "coll": "a real / strong competitive advantage",
+    "ex": "Excellent service is a competitive advantage in a crowded market.",
+    "root": "Latin competere (to strive together)"
+  },
+  {
+    "unit": 7,
+    "word": "delivery",
+    "type": "n.",
+    "vi": "việc giao hàng",
+    "coll": "on-time / late delivery",
+    "ex": "We promised delivery this week but the shipment will be late.",
+    "root": "Latin liberare (to free)"
+  },
+  {
+    "unit": 7,
+    "word": "deliver",
+    "type": "v.",
+    "vi": "giao (hàng, dịch vụ)",
+    "coll": "deliver on time",
+    "ex": "We deliver all orders within two working days of receiving payment.",
+    "root": "Latin liberare"
+  },
+  {
+    "unit": 7,
+    "word": "shipment",
+    "type": "n.",
+    "vi": "lô hàng, việc vận chuyển",
+    "coll": "a shipment of goods",
+    "ex": "The shipment leaves the factory in Shenzhen on the 17th of April.",
+    "root": "Old English scip (ship)"
+  },
+  {
+    "unit": 7,
+    "word": "compromise",
+    "type": "n./v.",
+    "vi": "sự thỏa hiệp",
+    "coll": "reach / make a compromise",
+    "ex": "We need to reach a compromise on the earlier delivery date.",
+    "root": "Latin compromittere (to promise together)"
+  },
+  {
+    "unit": 7,
+    "word": "win-win",
+    "type": "adj.",
+    "vi": "cùng có lợi",
+    "coll": "a win-win situation / solution",
+    "ex": "Sharing a container space was a win-win for both companies.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "thank-you email",
+    "type": "n.",
+    "vi": "email cảm ơn",
+    "coll": "write / send a thank-you email",
+    "ex": "Send a thank-you email after a successful conference or meeting.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "digital communication",
+    "type": "n.",
+    "vi": "giao tiếp kỹ thuật số",
+    "coll": "use digital communication",
+    "ex": "Digital communication has changed how international teams work together.",
+    "root": "Latin digitus (finger, digit)"
+  },
+  {
+    "unit": 8,
+    "word": "communicate",
+    "type": "v.",
+    "vi": "giao tiếp",
+    "coll": "communicate with sb",
+    "ex": "We communicate with our supplier in China by email and video calls.",
+    "root": "Latin communis (common)"
+  },
+  {
+    "unit": 8,
+    "word": "communication",
+    "type": "n.",
+    "vi": "sự giao tiếp",
+    "coll": "effective / poor communication",
+    "ex": "Poor communication between departments causes delays and errors.",
+    "root": "Latin communis"
+  },
+  {
+    "unit": 8,
+    "word": "effective",
+    "type": "adj.",
+    "vi": "hiệu quả",
+    "coll": "an effective method / solution",
+    "ex": "The new system is effective at reducing email overload at work.",
+    "root": "Latin efficere (to effect)"
+  },
+  {
+    "unit": 8,
+    "word": "effectively",
+    "type": "adv.",
+    "vi": "một cách hiệu quả",
+    "coll": "communicate effectively",
+    "ex": "Use clear subject lines to communicate effectively by email.",
+    "root": "Latin efficere"
+  },
+  {
+    "unit": 8,
+    "word": "face-to-face",
+    "type": "adj.",
+    "vi": "mặt đối mặt",
+    "coll": "a face-to-face meeting",
+    "ex": "Some difficult problems are easier to solve face-to-face than by email.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "email",
+    "type": "n./v.",
+    "vi": "thư điện tử",
+    "coll": "send / reply to / check an email",
+    "ex": "Please reply to my email by the end of the working day.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "overload",
+    "type": "v.",
+    "vi": "quá tải",
+    "coll": "be overloaded with emails",
+    "ex": "It seems that people are overloaded by emails and messages these days.",
+    "root": "Latin onus (load)"
+  },
+  {
+    "unit": 8,
+    "word": "overloaded",
+    "type": "adj.",
+    "vi": "bị quá tải",
+    "coll": "feel overloaded",
+    "ex": "I feel overloaded with notifications from social media apps.",
+    "root": "Latin onus"
+  },
+  {
+    "unit": 8,
+    "word": "check emails",
+    "type": "phr.",
+    "vi": "kiểm tra email",
+    "coll": "check your emails regularly",
+    "ex": "He checks his emails and messages first thing every morning.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "reply to",
+    "type": "phr. v.",
+    "vi": "trả lời (thư, tin nhắn)",
+    "coll": "reply to an email / a message",
+    "ex": "How quickly do you usually reply to customer messages?",
+    "root": "Latin replicare (to fold back)"
+  },
+  {
+    "unit": 8,
+    "word": "catch up on",
+    "type": "phr. v.",
+    "vi": "bắt kịp (công việc tồn đọng)",
+    "coll": "catch up on emails / messages",
+    "ex": "Some people set one special time to catch up on messages.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "slave to technology",
+    "type": "idiom",
+    "vi": "bị công nghệ chi phối",
+    "coll": "be a slave to technology",
+    "ex": "Ask yourself whether you are a master or a slave to technology.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "social media",
+    "type": "n.",
+    "vi": "mạng xã hội",
+    "coll": "use social media",
+    "ex": "Companies use social media to communicate directly with customers.",
+    "root": "Latin medius (middle)"
+  },
+  {
+    "unit": 8,
+    "word": "message",
+    "type": "n.",
+    "vi": "tin nhắn",
+    "coll": "leave / send / get a message",
+    "ex": "Please leave a message and I will call you back as soon as possible.",
+    "root": "Latin mittere (to send)"
+  },
+  {
+    "unit": 8,
+    "word": "immediately",
+    "type": "adv.",
+    "vi": "ngay lập tức",
+    "coll": "respond immediately",
+    "ex": "Some people respond immediately to every notification they receive.",
+    "root": "Latin medius"
+  },
+  {
+    "unit": 8,
+    "word": "short report",
+    "type": "n.",
+    "vi": "báo cáo ngắn",
+    "coll": "write / prepare a short report",
+    "ex": "The model text is a short report with findings and recommendations.",
+    "root": "Latin portare (to carry)"
+  },
+  {
+    "unit": 8,
+    "word": "introduction",
+    "type": "n.",
+    "vi": "phần giới thiệu",
+    "coll": "in the introduction",
+    "ex": "The introduction outlines the purpose and aims of the report.",
+    "root": "Latin in + ducere (to lead)"
+  },
+  {
+    "unit": 8,
+    "word": "findings",
+    "type": "n.",
+    "vi": "kết quả điều tra, phát hiện",
+    "coll": "present / report your findings",
+    "ex": "The report presents the findings of a recent customer survey.",
+    "root": "Old English findan (to find)"
+  },
+  {
+    "unit": 8,
+    "word": "recommendation",
+    "type": "n.",
+    "vi": "khuyến nghị",
+    "coll": "make / offer a recommendation",
+    "ex": "It is recommended that we discuss the shift changes with staff.",
+    "root": "Latin commendare (to commit to)"
+  },
+  {
+    "unit": 8,
+    "word": "recommend",
+    "type": "v.",
+    "vi": "khuyến nghị",
+    "coll": "recommend that sb (should) do",
+    "ex": "We recommend that you offer a bigger discount to close the deal.",
+    "root": "Latin commendare"
+  },
+  {
+    "unit": 8,
+    "word": "aim to",
+    "type": "phr.",
+    "vi": "nhắm đến, mục tiêu là",
+    "coll": "aim to do sth",
+    "ex": "This report aims to outline the causes of rising customer complaints.",
+    "root": "Latin aestimare (to estimate)"
+  },
+  {
+    "unit": 8,
+    "word": "outline",
+    "type": "v.",
+    "vi": "nêu tổng quan, vẽ đường bao",
+    "coll": "outline the causes / reasons",
+    "ex": "The first section outlines the causes of the problem in detail.",
+    "root": "Latin linea (line)"
+  },
+  {
+    "unit": 8,
+    "word": "analyse",
+    "type": "v.",
+    "vi": "phân tích",
+    "coll": "analyse the data / results",
+    "ex": "We analysed why the complaints occurred over the last two months.",
+    "root": "Greek analusis (a loosening)"
+  },
+  {
+    "unit": 8,
+    "word": "analysis",
+    "type": "n.",
+    "vi": "sự phân tích",
+    "coll": "carry out / do an analysis",
+    "ex": "The analysis shows that customers are unhappy with late orders.",
+    "root": "Greek analusis"
+  },
+  {
+    "unit": 8,
+    "word": "occur",
+    "type": "v.",
+    "vi": "xảy ra",
+    "coll": "when problems occur",
+    "ex": "Most complaints occurred because staff did not check orders carefully.",
+    "root": "Latin currere (to run)"
+  },
+  {
+    "unit": 8,
+    "word": "dramatically",
+    "type": "adv.",
+    "vi": "mạnh mẽ, đáng kể",
+    "coll": "rise / increase dramatically",
+    "ex": "Customer complaints have risen dramatically in the last two months.",
+    "root": "Greek drama (action)"
+  },
+  {
+    "unit": 8,
+    "word": "rise",
+    "type": "v.",
+    "vi": "tăng (giá, số lượng, mức độ)",
+    "coll": "prices / sales rise",
+    "ex": "Sales rose by twelve percent after the new marketing campaign.",
+    "root": "Old English risan (to rise)"
+  },
+  {
+    "unit": 8,
+    "word": "close a deal",
+    "type": "phr.",
+    "vi": "chốt hợp đồng, chốt giao dịch",
+    "coll": "close a deal with sb",
+    "ex": "They closed the deal after agreeing on an eight percent discount.",
+    "root": "Latin claudere (to shut)"
+  },
+  {
+    "unit": 8,
+    "word": "discount",
+    "type": "n.",
+    "vi": "sự giảm giá",
+    "coll": "offer / give / ask for a discount",
+    "ex": "We will offer a ten percent discount if you increase your monthly order.",
+    "root": "Latin computare (to count together)"
+  },
+  {
+    "unit": 8,
+    "word": "order",
+    "type": "n.",
+    "vi": "đơn đặt hàng",
+    "coll": "place / confirm / increase an order",
+    "ex": "You will not give us the order if we cannot offer a discount?",
+    "root": "Latin ordinare (to arrange)"
+  },
+  {
+    "unit": 8,
+    "word": "competitor",
+    "type": "n.",
+    "vi": "đối thủ cạnh tranh",
+    "coll": "main / direct / biggest competitor",
+    "ex": "We are still much cheaper than our main competitors in the market.",
+    "root": "Latin competere"
+  },
+  {
+    "unit": 8,
+    "word": "competition",
+    "type": "n.",
+    "vi": "sự cạnh tranh",
+    "coll": "fierce / strong competition",
+    "ex": "There is strong competition in the smartphone and laptop market.",
+    "root": "Latin competere"
+  },
+  {
+    "unit": 8,
+    "word": "sum up",
+    "type": "phr. v.",
+    "vi": "tóm tắt",
+    "coll": "to sum up / sum it up",
+    "ex": "To sum up, we have agreed on the delivery dates and the discount.",
+    "root": "Latin summare (to sum)"
+  },
+  {
+    "unit": 8,
+    "word": "prioritise",
+    "type": "v.",
+    "vi": "ưu tiên, sắp xếp thứ tự ưu tiên",
+    "coll": "prioritise tasks / work",
+    "ex": "You must prioritise this report because it is of vital importance.",
+    "root": "Latin prior (former)"
+  },
+  {
+    "unit": 8,
+    "word": "vital",
+    "type": "adj.",
+    "vi": "tối quan trọng",
+    "coll": "of vital importance",
+    "ex": "Completing the report on time is of vital importance to the client.",
+    "root": "Latin vita (life)"
+  },
+  {
+    "unit": 8,
+    "word": "importance",
+    "type": "n.",
+    "vi": "sự quan trọng",
+    "coll": "stress / highlight the importance of",
+    "ex": "Stress the importance of checking every order before dispatch.",
+    "root": "Latin importare (to carry in)"
+  },
+  {
+    "unit": 8,
+    "word": "put off",
+    "type": "phr. v.",
+    "vi": "hoãn lại, trì hoãn",
+    "coll": "put off a task / a decision",
+    "ex": "Do not put off this report, do it as your number one priority.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "delay",
+    "type": "n./v.",
+    "vi": "sự trì hoãn, làm trễ",
+    "coll": "a delay in delivery",
+    "ex": "A delay in delivery caused a lot of customer complaints last month.",
+    "root": "Latin di (off) + laedere (to harm)"
+  },
+  {
+    "unit": 8,
+    "word": "production",
+    "type": "n.",
+    "vi": "sự sản xuất",
+    "coll": "increase / boost production",
+    "ex": "The company hopes to increase production in the factory next month.",
+    "root": "Latin producere (to bring forth)"
+  },
+  {
+    "unit": 8,
+    "word": "produce",
+    "type": "v.",
+    "vi": "sản xuất, sản xuất ra",
+    "coll": "produce goods / a product",
+    "ex": "The Manchester plant assembles and produces medical devices.",
+    "root": "Latin producere"
+  },
+  {
+    "unit": 8,
+    "word": "performance",
+    "type": "n.",
+    "vi": "hiệu suất làm việc",
+    "coll": "a performance review",
+    "ex": "The staff had their annual performance review with the manager.",
+    "root": "Latin performare (to perform)"
+  },
+  {
+    "unit": 8,
+    "word": "perform",
+    "type": "v.",
+    "vi": "thực hiện, thể hiện",
+    "coll": "perform well / badly",
+    "ex": "The team performed well despite the tight deadline and pressure.",
+    "root": "Latin performare"
+  },
+  {
+    "unit": 8,
+    "word": "benefit",
+    "type": "n.",
+    "vi": "lợi ích, phúc lợi",
+    "coll": "employee benefits",
+    "ex": "The company offers great benefits such as health insurance and bonuses.",
+    "root": "Latin bene (good) + facere (to do)"
+  },
+  {
+    "unit": 8,
+    "word": "beneficial",
+    "type": "adj.",
+    "vi": "có lợi",
+    "coll": "be beneficial to / for",
+    "ex": "Flexible working hours are beneficial to staff with young children.",
+    "root": "Latin bene"
+  },
+  {
+    "unit": 8,
+    "word": "organise",
+    "type": "v.",
+    "vi": "tổ chức, sắp xếp",
+    "coll": "organise a meeting / an event",
+    "ex": "We plan to organise a large staff party to celebrate the anniversary.",
+    "root": "Greek organon (tool)"
+  },
+  {
+    "unit": 8,
+    "word": "organisation",
+    "type": "n.",
+    "vi": "tổ chức, sự sắp xếp",
+    "coll": "a large / small organisation",
+    "ex": "A large organisation needs clear internal communication channels.",
+    "root": "Greek organon"
+  },
+  {
+    "unit": 8,
+    "word": "transform",
+    "type": "v.",
+    "vi": "biến đổi, thay đổi hoàn toàn",
+    "coll": "transform the way we work",
+    "ex": "Email and video calls have transformed the way people work in offices.",
+    "root": "Latin trans (across) + formare (to form)"
+  },
+  {
+    "unit": 8,
+    "word": "transformation",
+    "type": "n.",
+    "vi": "sự biến đổi",
+    "coll": "a huge / major transformation",
+    "ex": "We have seen a huge transformation in the modern workplace.",
+    "root": "Latin transformare"
+  },
+  {
+    "unit": 8,
+    "word": "feedback",
+    "type": "n.",
+    "vi": "phản hồi",
+    "coll": "give / receive / ask for feedback",
+    "ex": "Invite employees to ask questions or give feedback on the new policy.",
+    "root": "Old English fedan (to feed) + becan (back)"
+  },
+  {
+    "unit": 1,
+    "word": "arrogant",
+    "type": "adj.",
+    "vi": "kiêu ngạo, tự phụ",
+    "coll": "confident but not arrogant",
+    "ex": "Be confident in the interview, but do not sound arrogant.",
+    "root": "Latin arrogare (to claim for oneself)"
+  },
+  {
+    "unit": 1,
+    "word": "overconfidence",
+    "type": "n.",
+    "vi": "sự tự tin thái quá",
+    "coll": "overconfidence can come across as arrogance",
+    "ex": "Sometimes overconfidence can come across as arrogance in a job interview.",
+    "root": "Latin over + fidere (to trust)"
+  },
+  {
+    "unit": 1,
+    "word": "head up",
+    "type": "phr. v.",
+    "vi": "lãnh đạo, dẫn dắt, phụ trách",
+    "coll": "head up a project / team",
+    "ex": "Daniel is heading up the Diabsensor project at Evromed.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "trainee graduate",
+    "type": "n.",
+    "vi": "thực tập sinh mới tốt nghiệp",
+    "coll": "a team of trainee graduates",
+    "ex": "The company hired a small team of trainee graduates this autumn.",
+    "root": "Latin trahere + gradus"
+  },
+  {
+    "unit": 1,
+    "word": "first impression",
+    "type": "n.",
+    "vi": "ấn tượng đầu tiên",
+    "coll": "make a good first impression",
+    "ex": "First impressions are important, so dress professionally and speak clearly.",
+    "root": "Latin imprimere (to press into)"
+  },
+  {
+    "unit": 1,
+    "word": "in charge of",
+    "type": "phr.",
+    "vi": "chịu trách nhiệm về, phụ trách",
+    "coll": "the person in charge of",
+    "ex": "Can you put me in touch with the person in charge of marketing projects?",
+    "root": "Latin carricare (to load)"
+  },
+  {
+    "unit": 1,
+    "word": "keep in touch with",
+    "type": "phr.",
+    "vi": "giữ liên lạc với",
+    "coll": "keep in touch with recruiters",
+    "ex": "Always collect business cards so you can keep in touch with recruiters.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "reach out",
+    "type": "phr. v.",
+    "vi": "chủ động liên hệ, kết nối",
+    "coll": "don't hesitate to reach out",
+    "ex": "If you have any questions or need support, please do not hesitate to reach out.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "nice to have you on board",
+    "type": "exp.",
+    "vi": "rất vui khi bạn gia nhập đội ngũ",
+    "coll": "welcome — nice to have you on board",
+    "ex": "Welcome to Evromed, Beata! It is nice to have you on board.",
+    "root": "-"
+  },
+  {
+    "unit": 1,
+    "word": "jeopardize",
+    "type": "v.",
+    "vi": "gây nguy hại, làm tổn hại",
+    "coll": "jeopardize your career / reputation",
+    "ex": "Unprofessional social media posts can jeopardize your job application.",
+    "root": "Old French jeu parti (divided game)"
+  },
+  {
+    "unit": 1,
+    "word": "assimilate into",
+    "type": "phr. v.",
+    "vi": "hòa nhập vào",
+    "coll": "assimilate into a new team / culture",
+    "ex": "Building rapport helps new staff assimilate into the company culture.",
+    "root": "Latin assimilare (to make similar)"
+  },
+  {
+    "unit": 1,
+    "word": "open posture",
+    "type": "n.",
+    "vi": "tư thế cởi mở, thân thiện",
+    "coll": "keep an open posture",
+    "ex": "Try to keep an open posture and smile when you meet someone new.",
+    "root": "Latin ponere (to place)"
+  },
+  {
+    "unit": 1,
+    "word": "work experience",
+    "type": "n.",
+    "vi": "kinh nghiệm làm việc",
+    "coll": "gain / have relevant work experience",
+    "ex": "Students can gain work experience through internships or voluntary work.",
+    "root": "Latin experiri (to try)"
+  },
+  {
+    "unit": 1,
+    "word": "pharmaceutical industry",
+    "type": "n.",
+    "vi": "ngành dược phẩm",
+    "coll": "work in the pharmaceutical industry",
+    "ex": "Evromed is a small family-owned business in the pharmaceutical industry.",
+    "root": "Greek pharmakon (drug)"
+  },
+  {
+    "unit": 1,
+    "word": "authenticity",
+    "type": "n.",
+    "vi": "tính chân thực, xác thực",
+    "coll": "show authenticity",
+    "ex": "Recruiters value authenticity over generic buzzwords on a CV.",
+    "root": "Greek authentikos (real)"
+  },
+  {
+    "unit": 2,
+    "word": "be credited with",
+    "type": "phr.",
+    "vi": "được ghi nhận là, được công nhận là (+ N/V-ing)",
+    "coll": "be credited with producing / inventing",
+    "ex": "Nintendo is credited with producing the best-selling handheld console.",
+    "root": "Latin credere (to believe, trust)"
+  },
+  {
+    "unit": 2,
+    "word": "diversify into",
+    "type": "phr. v.",
+    "vi": "đa dạng hóa sang (lĩnh vực mới)",
+    "coll": "diversify into renewable energy",
+    "ex": "Many oil companies are deciding whether to diversify into wind and solar power.",
+    "root": "Latin diversus (turned different ways)"
+  },
+  {
+    "unit": 2,
+    "word": "cruise liner",
+    "type": "n.",
+    "vi": "tàu du lịch, du thuyền cỡ lớn",
+    "coll": "luxury cruise liners",
+    "ex": "Small boutique ships often offer better service than bigger cruise liners.",
+    "root": "Dutch kruisen (to cross)"
+  },
+  {
+    "unit": 2,
+    "word": "sorry to interrupt",
+    "type": "phr.",
+    "vi": "xin lỗi vì làm gián đoạn",
+    "coll": "sorry to interrupt, but...",
+    "ex": "Sorry to interrupt, Jessica, when you say blood sugar, do you mean glucose?",
+    "root": "Latin inter + rumpere (to break between)"
+  },
+  {
+    "unit": 2,
+    "word": "not a patch on",
+    "type": "idiom",
+    "vi": "kém xa, không thể sánh bằng",
+    "coll": "A is not a patch on B",
+    "ex": "The old model is not a patch on this new high-tech electric vehicle.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "raw materials",
+    "type": "n.",
+    "vi": "nguyên liệu thô",
+    "coll": "extract / process raw materials",
+    "ex": "The primary sector involves extracting raw materials such as oil and coal.",
+    "root": "Latin materia (matter)"
+  },
+  {
+    "unit": 2,
+    "word": "tax deduction",
+    "type": "n.",
+    "vi": "khoản khấu trừ thuế",
+    "coll": "motivated by tax deductions",
+    "ex": "Many homeowners installed solar panels motivated by tax deductions.",
+    "root": "Latin deducere (to lead down)"
+  },
+  {
+    "unit": 2,
+    "word": "backup power",
+    "type": "n.",
+    "vi": "nguồn điện dự phòng",
+    "coll": "provide backup power",
+    "ex": "He installed solar panels to provide backup power if the electricity failed.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "electricity bill",
+    "type": "n.",
+    "vi": "hóa đơn tiền điện",
+    "coll": "cut / reduce your electricity bill",
+    "ex": "Using solar energy helped him cut his electricity bill in half.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "emissions",
+    "type": "n.",
+    "vi": "khí thải",
+    "coll": "cut / reduce carbon emissions",
+    "ex": "Stricter regulations on greenhouse gas emissions affect the oil industry.",
+    "root": "Latin emittere (to send out)"
+  },
+  {
+    "unit": 2,
+    "word": "zero-emission car",
+    "type": "n.",
+    "vi": "xe không khí thải",
+    "coll": "mass-market a zero-emission car",
+    "ex": "The Nissan Leaf was the first mass-market zero-emission car.",
+    "root": "Latin emittere"
+  },
+  {
+    "unit": 2,
+    "word": "hybrid car",
+    "type": "n.",
+    "vi": "xe lai (kết hợp xăng và điện)",
+    "coll": "mass-produced hybrid cars",
+    "ex": "The Toyota Prius is one of the best-selling mass-produced hybrid cars.",
+    "root": "Latin hybrida (mixed origin)"
+  },
+  {
+    "unit": 2,
+    "word": "stick to",
+    "type": "phr. v.",
+    "vi": "bám lấy, tiếp tục đi theo",
+    "coll": "stick to oil and gas / a plan",
+    "ex": "Should energy giants diversify into renewables or stick to oil and gas?",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "induction meeting",
+    "type": "n.",
+    "vi": "cuộc họp định hướng / giới thiệu nhân viên mới",
+    "coll": "hold / attend an induction meeting",
+    "ex": "The CEO held an induction meeting to introduce the new trainees to the company.",
+    "root": "Latin inducere (to lead in)"
+  },
+  {
+    "unit": 2,
+    "word": "family-owned business",
+    "type": "n.",
+    "vi": "doanh nghiệp gia đình",
+    "coll": "a small family-owned business",
+    "ex": "Evromed is a family-owned business employing 145 people.",
+    "root": "-"
+  },
+  {
+    "unit": 2,
+    "word": "consensus",
+    "type": "n.",
+    "vi": "sự đồng thuận",
+    "coll": "come to / reach a consensus",
+    "ex": "In Japan, meetings often take time to come to a consensus.",
+    "root": "Latin con + sentire (to feel together)"
+  },
+  {
+    "unit": 2,
+    "word": "business premises",
+    "type": "n.",
+    "vi": "trụ sở, mặt bằng kinh doanh",
+    "coll": "register / rent business premises",
+    "ex": "We need to register the business premises before opening the new factory.",
+    "root": "Latin praemittere (to send before)"
+  },
+  {
+    "unit": 2,
+    "word": "prototype",
+    "type": "n.",
+    "vi": "nguyên mẫu (phiên bản thử nghiệm đầu tiên)",
+    "coll": "pass round / test a prototype",
+    "ex": "The CEO passed round a prototype of the Diabsensor at the meeting.",
+    "root": "Greek protos (first) + typos (model)"
+  },
+  {
+    "unit": 2,
+    "word": "assemble",
+    "type": "v.",
+    "vi": "lắp ráp",
+    "coll": "assemble the product / components",
+    "ex": "The components are made in China, but we assemble the product in Manchester.",
+    "root": "Latin assimulare (to bring together)"
+  },
+  {
+    "unit": 2,
+    "word": "oil drilling",
+    "type": "n.",
+    "vi": "khoan dầu, khai thác dầu",
+    "coll": "oil drilling and gas extraction",
+    "ex": "Coal mining, gas extraction and oil drilling belong to the primary sector.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "exclusive feature",
+    "type": "n.",
+    "vi": "tính năng độc quyền, quyền lợi đặc biệt",
+    "coll": "offer exclusive features",
+    "ex": "Premium airlines add exclusive features to justify a higher ticket price.",
+    "root": "Latin excludere (to shut out)"
+  },
+  {
+    "unit": 7,
+    "word": "assertiveness",
+    "type": "n.",
+    "vi": "sự quả quyết, quyết đoán",
+    "coll": "training in assertiveness",
+    "ex": "Cabin crew receive training in assertiveness and interpersonal skills.",
+    "root": "Latin asserere (to claim, declare)"
+  },
+  {
+    "unit": 7,
+    "word": "elite experience",
+    "type": "n.",
+    "vi": "trải nghiệm cao cấp, thượng lưu",
+    "coll": "an elite experience",
+    "ex": "In the past, flying was an elite experience where everyone got VIP treatment.",
+    "root": "French élite (chosen)"
+  },
+  {
+    "unit": 7,
+    "word": "compliment",
+    "type": "n.",
+    "vi": "lời khen",
+    "coll": "pay / give sb a compliment",
+    "ex": "The customer sent an email full of compliments for our support team.",
+    "root": "Latin complere (to complete)"
+  },
+  {
+    "unit": 7,
+    "word": "no queue",
+    "type": "phr.",
+    "vi": "không cần xếp hàng chờ",
+    "coll": "no queue to check in",
+    "ex": "Business-class passengers enjoy features like no queue at check-in.",
+    "root": "French queue (tail)"
+  },
+  {
+    "unit": 7,
+    "word": "queue",
+    "type": "n./v.",
+    "vi": "hàng chờ / xếp hàng",
+    "coll": "long queues at check-in",
+    "ex": "The passengers were getting anxious about the long queues at check-in.",
+    "root": "French queue (tail)"
+  },
+  {
+    "unit": 7,
+    "word": "business lounge",
+    "type": "n.",
+    "vi": "phòng chờ hạng thương gia",
+    "coll": "relax in a business lounge",
+    "ex": "Premium airlines provide a quiet business lounge for passengers to relax in.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "VIP treatment",
+    "type": "n.",
+    "vi": "sự đối đãi như khách VIP",
+    "coll": "get / give VIP treatment",
+    "ex": "First-class passengers expect personal attention and VIP treatment.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "low-cost carrier",
+    "type": "n.",
+    "vi": "hãng hàng không giá rẻ",
+    "coll": "fly with a low-cost carrier",
+    "ex": "A low-cost carrier gets you there safely and cheaply without extra frills.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "demanding",
+    "type": "adj.",
+    "vi": "khó chiều, đòi hỏi cao",
+    "coll": "demanding customers / a demanding job",
+    "ex": "Handling demanding customers calmly requires patience and empathy.",
+    "root": "Latin demandare (to entrust)"
+  },
+  {
+    "unit": 7,
+    "word": "interpersonal skills",
+    "type": "n.",
+    "vi": "kỹ năng giao tiếp giữa các cá nhân",
+    "coll": "strong interpersonal skills",
+    "ex": "Customer service staff need strong interpersonal skills to calm angry clients.",
+    "root": "Latin inter + persona"
+  },
+  {
+    "unit": 7,
+    "word": "distinctive",
+    "type": "adj.",
+    "vi": "đặc trưng, dễ phân biệt",
+    "coll": "a distinctive customer service experience",
+    "ex": "Each luxury airline tries to create a distinctive service experience.",
+    "root": "Latin distinguere (to separate)"
+  },
+  {
+    "unit": 7,
+    "word": "confront",
+    "type": "v.",
+    "vi": "đối mặt, đối chất",
+    "coll": "confront upset customers",
+    "ex": "When confronting upset customers, staff are trained not to raise their voice.",
+    "root": "Latin con + frons (forehead)"
+  },
+  {
+    "unit": 7,
+    "word": "justify",
+    "type": "v.",
+    "vi": "biện minh cho, chứng minh là hợp lý (+ V-ing)",
+    "coll": "justify charging a higher price",
+    "ex": "Extra features help airlines justify asking a higher price tag.",
+    "root": "Latin justus (just) + facere"
+  },
+  {
+    "unit": 7,
+    "word": "let-down",
+    "type": "n.",
+    "vi": "sự thất vọng",
+    "coll": "a big let-down",
+    "ex": "The poor hotel service was a huge let-down after a great flight.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "put sb's mind at ease",
+    "type": "idiom",
+    "vi": "làm ai đó yên tâm, thoải mái",
+    "coll": "put a customer's mind at ease",
+    "ex": "How can I put Mateo's mind at ease about the refrigeration issue?",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "sort out",
+    "type": "phr. v.",
+    "vi": "giải quyết, sắp xếp ổn thỏa",
+    "coll": "sort out a problem quickly",
+    "ex": "Your staff sorted out the catering problems very quickly.",
+    "root": "-"
+  },
+  {
+    "unit": 7,
+    "word": "guarantee",
+    "type": "n./v.",
+    "vi": "sự đảm bảo, bảo hành",
+    "coll": "no guarantee / guarantee quality",
+    "ex": "If there is no safe cold storage, there is no guarantee the product will work.",
+    "root": "Old French garantir (to warrant)"
+  },
+  {
+    "unit": 7,
+    "word": "anxious about",
+    "type": "phr.",
+    "vi": "lo lắng về",
+    "coll": "be / get anxious about sth",
+    "ex": "Sophie was always anxious about travelling by train during rush hour.",
+    "root": "Latin anxius (uneasy)"
+  },
+  {
+    "unit": 7,
+    "word": "assistance",
+    "type": "n.",
+    "vi": "sự hỗ trợ, giúp đỡ",
+    "coll": "offer assistance to sb",
+    "ex": "The cabin crew are always available to offer assistance to passengers.",
+    "root": "Latin assistere (to stand by)"
+  },
+  {
+    "unit": 8,
+    "word": "insulation",
+    "type": "n.",
+    "vi": "sự cách nhiệt, vật liệu cách nhiệt",
+    "coll": "insulated containers / good insulation",
+    "ex": "The containers have special insulation to keep sensors below five degrees.",
+    "root": "Latin insula (island)"
+  },
+  {
+    "unit": 8,
+    "word": "water-cooler chat",
+    "type": "n.",
+    "vi": "cuộc trò chuyện thân mật lúc nghỉ ở văn phòng",
+    "coll": "encourage water-cooler chat",
+    "ex": "If managers encourage water-cooler chat, employees will become more productive.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "internal",
+    "type": "adj.",
+    "vi": "nội bộ công ty",
+    "coll": "internal communication / internal email",
+    "ex": "Good internal communication between departments prevents costly mistakes.",
+    "root": "Latin internus (inner)"
+  },
+  {
+    "unit": 8,
+    "word": "internal email",
+    "type": "n.",
+    "vi": "email nội bộ",
+    "coll": "ban / reduce internal emails",
+    "ex": "The company banned all internal emails for one week to test face-to-face work.",
+    "root": "Latin internus"
+  },
+  {
+    "unit": 8,
+    "word": "productivity",
+    "type": "n.",
+    "vi": "năng suất làm việc",
+    "coll": "increase / harm productivity",
+    "ex": "Constant email interruptions can harm the business's productivity.",
+    "root": "Latin producere (to bring forth)"
+  },
+  {
+    "unit": 8,
+    "word": "work-life balance",
+    "type": "n.",
+    "vi": "cân bằng công việc và cuộc sống",
+    "coll": "improve work-life balance",
+    "ex": "Stopping work emails after hours leads to a much better work-life balance.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "utmost importance",
+    "type": "phr.",
+    "vi": "cực kỳ quan trọng",
+    "coll": "be of utmost importance",
+    "ex": "Completing this report before the deadline is of utmost importance.",
+    "root": "Old English utemest (outermost)"
+  },
+  {
+    "unit": 8,
+    "word": "a bit of a distraction",
+    "type": "phr.",
+    "vi": "một chút gây xao nhãng",
+    "coll": "be a bit of a distraction",
+    "ex": "Low-priority notifications are a bit of a distraction during deep work.",
+    "root": "Latin distrahere (to pull apart)"
+  },
+  {
+    "unit": 8,
+    "word": "urgent",
+    "type": "adj.",
+    "vi": "khẩn cấp, cấp bách",
+    "coll": "extremely / really urgent",
+    "ex": "This task is extremely urgent, so make it your number one priority.",
+    "root": "Latin urgere (to press, urge)"
+  },
+  {
+    "unit": 8,
+    "word": "portable",
+    "type": "adj.",
+    "vi": "dễ di chuyển, cầm tay",
+    "coll": "portable refrigeration units",
+    "ex": "We found a supplier that produces portable refrigeration units.",
+    "root": "Latin portare (to carry)"
+  },
+  {
+    "unit": 8,
+    "word": "power supply",
+    "type": "n.",
+    "vi": "nguồn cung cấp điện",
+    "coll": "provide / connect to a power supply",
+    "ex": "In return, we would need you to provide the power supply on arrival.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "specification",
+    "type": "n.",
+    "vi": "bảng thông số / mô tả kỹ thuật",
+    "coll": "check the technical specifications",
+    "ex": "I will take a longer look at the specifications with my technical team.",
+    "root": "Latin species (kind) + facere"
+  },
+  {
+    "unit": 8,
+    "word": "downside",
+    "type": "n.",
+    "vi": "mặt trái, nhược điểm",
+    "coll": "have a downside / the main downside",
+    "ex": "The convenience of messaging apps has a downside: people feel always at work.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "morale",
+    "type": "n.",
+    "vi": "tinh thần, nhuệ khí nhân viên",
+    "coll": "boost / improve staff morale",
+    "ex": "Better communication and teamwork improved staff morale across the office.",
+    "root": "French moral (character)"
+  },
+  {
+    "unit": 8,
+    "word": "interference",
+    "type": "n.",
+    "vi": "sự can thiệp, cản trở",
+    "coll": "technology interference",
+    "ex": "Reducing technology interference produced positive results in the workplace.",
+    "root": "Latin inter + ferire (to strike)"
+  },
+  {
+    "unit": 8,
+    "word": "curfew",
+    "type": "n.",
+    "vi": "lệnh giới nghiêm (cấm dùng thiết bị sau giờ làm)",
+    "coll": "a curfew on working outside the office",
+    "ex": "For five days there was a curfew on sending work emails after office hours.",
+    "root": "Old French cuevrefeu (cover fire)"
+  },
+  {
+    "unit": 8,
+    "word": "stock levels",
+    "type": "n.",
+    "vi": "mức hàng tồn kho",
+    "coll": "check / update stock levels",
+    "ex": "The sales team had not checked stock levels before accepting the big order.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "in return",
+    "type": "phr.",
+    "vi": "đổi lại",
+    "coll": "in return, we would need...",
+    "ex": "If you increase your order, in return we can offer a ten percent discount.",
+    "root": "-"
+  },
+  {
+    "unit": 8,
+    "word": "communication policy",
+    "type": "n.",
+    "vi": "chính sách giao tiếp",
+    "coll": "a new communication policy",
+    "ex": "Due to recent misunderstandings, the company needs a new communication policy.",
+    "root": "Greek politeia (citizenship, policy)"
+  },
+  {
+    "unit": 8,
+    "word": "take credit",
+    "type": "phr.",
+    "vi": "nhận công, nhận lời khen",
+    "coll": "take credit for sth",
+    "ex": "He refused to take credit for the solution because the whole team helped.",
+    "root": "Latin credere (to trust)"
+  }
+];
+/*__VOCAB_END__*/
+
+/*__GRAMMAR_START__*/
+const GRAMMAR = [
+  {
+    "id": "g1",
+    "name": "1. Giving advice & suggestions (Unit 1)",
+    "code": "FUNCTION give_advice(problem):\n    # Mạnh (nhấn mạnh đúng/sai)\n    should / shouldn't + V(nguyên thể)\n    ought to + V(nguyên thể)        # = should, trang trọng hơn, KHÔNG có phủ định thông dụng\n    # Trung tính (đề xuất một lựa chọn)\n    could + V(nguyên thể)\n    # Gợi ý (mời, hỏi) — theo sau là V-ing!\n    Why don't you + V? / Why not + V?\n    How about + V-ing? / What about + V-ing?",
+    "trigger": "người học hỏi \"What should I do?\", \"How can I...?\", cần cải thiện profile, xin lời khuyên nghề nghiệp.",
+    "exceptions": "How about / What about bắt buộc + V-ing (không được + to-V). should không có \"to\": You should research (đúng), You should to research (sai). ought luôn có \"to\": You ought to spend time.",
+    "example": "Why don't you send an email to some companies? / How about setting up your own website? / You ought to think outside the box. / You shouldn't list all your hobbies."
+  },
+  {
+    "id": "g2",
+    "name": "2. Past Simple vs Past Continuous (Unit 2)",
+    "code": "FUNCTION describe_past_event():\n    # Hành động ngắn, hoàn thành, có thời điểm cụ thể trong quá khứ\n    S + V2/ed        (yesterday, in 2010, last week, when...)\n    # Hành động dài, đang diễn ra thì bị hành động ngắn xen vào\n    S + was/were + V-ing    (while, at 5pm yesterday, all day yesterday)\n    # Công thức kết hợp: While + Past Continuous, Past Simple",
+    "trigger": "kể chuyện (a short story — Unit 2 Writing), mô tả nền (background) vs sự kiện chính.",
+    "exceptions": "động từ trạng thái (know, like, believe, want) không dùng dạng Continuous. while thường đi với Continuous, when thường đi với Simple.",
+    "example": "While I was working in the office, I met someone who changed my life. / In the 1970s Japanese car makers became successful exporters."
+  },
+  {
+    "id": "g3",
+    "name": "3. will vs be going to (Unit 2 BP)",
+    "code": "FUNCTION talk_future():\n    # Quyết định tức thời, dự đoán không có bằng chứng, lời hứa\n    will + V(nguyên thể)\n    # Kế hoạch đã sắp xếp, dự đoán có bằng chứng hiện tại\n    am/is/are + going to + V(nguyên thể)",
+    "trigger": "email action points (\"we are going to build a factory next year\", \"there will be a meeting\").",
+    "exceptions": "với thời khóa biểu (train, flight) dùng Present Simple: The plane leaves at 9am.",
+    "example": "We are going to build a factory in Indonesia. / I think the project will involve a lot of planning."
+  },
+  {
+    "id": "g4",
+    "name": "4. Verb + to-infinitive vs V-ing (Unit 7)",
+    "code": "FUNCTION verb_pattern(verb):\n    # NHÓM A — luôn + to-infinitive\n    decide, plan, hope, want, agree, promise, fail, afford, offer, forget,\n    would like, manage, expect, encourage sb + to-V\n    # NHÓM B — luôn + V-ing\n    enjoy, mind, avoid, suggest, finish, keep, consider, practise,\n    can't stand, don't mind, look forward to + V-ing\n    # NHÓM C — cả hai được nhưng KHÁC NGHĨA\n    remember to-V  = nhớ để làm (chưa làm)   | remember V-ing = nhớ lại đã làm\n    forget to-V    = quên làm (không làm)    | forget V-ing   = quên là đã từng làm\n    stop to-V      = dừng lại để làm việc khác| stop V-ing    = ngừng làm việc đó\n    try to-V       = cố gắng (khó)           | try V-ing     = thử làm xem sao\n    mean to-V      = định làm                | mean V-ing    = có nghĩa là\n    # Gợi ý/đề xuất: suggest + V-ing (KHÔNG suggest to-V)",
+    "trigger": "câu hỏi trắc nghiệm điền động từ (dạng ra đề rất hay — TATKD nâng cao thường ra).",
+    "exceptions": "look forward to + V-ing (vì \"to\" ở đây là giới từ, không phải infinitive marker). would like + to-V, nhưng like (thói quen) + V-ing.",
+    "example": "We can't avoid making changes. / They forgot to pay their energy bill. / Do you remember signing the contract? / The company agreed to refund customers' money. / He stopped to take some notes. (dừng lại để ghi) vs He stopped taking notes. (ngừng ghi)."
+  },
+  {
+    "id": "g5",
+    "name": "5. First Conditional vs Second Conditional (Unit 8)",
+    "code": "FUNCTION conditional(realism):\n    # First — điều có thể xảy ra ở hiện tại/tương lai (thực)\n    If + Present Simple, will + V        (có thể dùng can/may/must thay will)\n    # Second — điều không có thật ở hiện tại, hoặc khó xảy ra (ảo)\n    If + Past Simple, would + V          (to be: If I/he/she/it WERE — văn trang trọng)\n    # Công thức đảo ngữ: If I were you, I would... = lời khuyên",
+    "trigger": "đàm phán, chốt deal (\"If you increase your orders, we will give 10%\"), tình huống giả định.",
+    "exceptions": "Second conditional với \"If I were you\" luôn dùng were (không dùng was). Không đảo will/động từ lên trước if trong mệnh đề if.",
+    "example": "If the company does this, customers will look for other suppliers. (First) / If I were the boss, I would think very carefully about this decision. (Second) / If we communicated better, we would see that this is not the solution. (Second)"
+  },
+  {
+    "id": "g6",
+    "name": "6. Past Perfect Simple (Unit 8 BP)",
+    "code": "FUNCTION past_perfect():\n    # Hành động xảy ra TRƯỚC một hành động khác trong quá khứ\n    S + had + V3/ed          (trước: by the time, before, after, already, when)\n    # Công thức: Hành động xa hơn (Past Perfect) → hành động gần hơn (Past Simple)",
+    "trigger": "kể lại chuỗi sự kiện, báo cáo ngắn (short report), giải thích nguyên nhân.",
+    "exceptions": "nếu đã có \"after/before\" làm rõ thứ tự, có thể dùng Past Simple cho cả hai.",
+    "example": "The candidate admitted a mistake she had made in a previous role. / After we had agreed the price, we signed the contract."
+  },
+  {
+    "id": "g7",
+    "name": "7. Present Perfect vs Past Simple (B1 general)",
+    "code": "FUNCTION time_reference(time_word):\n    # Kết nối quá khứ với hiện tại, không nói thời điểm cụ thể\n    S + have/has + V3/ed     (just, already, yet, ever, never, since, for)\n    # Thời điểm cụ thể đã kết thúc trong quá khứ\n    S + V2/ed                (yesterday, last year, in 2008, when I was a child)",
+    "trigger": "kinh nghiệm cá nhân, tin tức mới (\"The boss has just sent me an email\"), thành tích.",
+    "exceptions": "có \"yesterday/last...\" thì bắt buộc Past Simple, không được dùng Present Perfect. for + khoảng thời gian có thể dùng cả hai.",
+    "example": "We have already built three factories this year. / They opened their first store in 1998."
+  },
+  {
+    "id": "g8",
+    "name": "8. Modal obligation: must / have to / should (B1 general / Unit 6)",
+    "code": "FUNCTION obligation(strength):\n    # Bắt buộc (người nói ra quy tắc, quy định nội tại)\n    must + V          (phải)        # phủ định: mustn't = cấm\n    # Bắt buộc (quy tắc từ bên ngoài, pháp luật)\n    have to + V       (phải)        # phủ định: don't have to = không cần thiết (KHÔNG phải cấm!)\n    # Khuyên nên (mạnh hơn advice nhẹ)\n    should + V        (nên)         # phủ định: shouldn't = không nên\n    # Không bắt buộc\n    don't need to / needn't + V     = không cần",
+    "trigger": "nói về quy định công ty, an toàn lao động (Unit 6), yêu cầu công việc.",
+    "exceptions": "mustn't ≠ don't have to. You mustn't smoke = cấm hút thuốc. You don't have to smoke = bạn không cần phải hút thuốc (tự chọn). Quá khứ của must = had to (không có musted).",
+    "example": "Everyone must sign in at reception. / You don't have to wear a tie. / We have to wear safety boots in the factory."
+  },
+  {
+    "id": "g9",
+    "name": "9. used to (B1 general)",
+    "code": "FUNCTION past_habit():\n    # Thói quen/trạng thái trong quá khứ, bây giờ không còn\n    used to + V(nguyên thể)\n    # Câu hỏi & phủ định: Did you use to...? / I didn't use to... (mất \"d\" sau did)",
+    "trigger": "so sánh quá khứ vs hiện tại (\"When I was younger...\", \"In the past...\").",
+    "exceptions": "use to (không có d) sau did/didn't. Không dùng để nói tần suất cụ thể (dùng would thay cho hành động lặp lại).",
+    "example": "I used to work in Tokyo for five years. / Did you use to travel a lot in your old job?"
+  },
+  {
+    "id": "g10",
+    "name": "10. Comparative & Superlative (B1 general / Unit 3)",
+    "code": "FUNCTION compare(adjective, n_items):\n    # So sánh 2 vật:    short adj + -er + than  |  more + long adj + than\n    # So sánh nhất (≥3): the + -est             |  the most + long adj\n    # Bất quy tắc: good→better→the best | bad→worse→the worst | far→farther→the farthest\n    # Bằng nhau: as + adj + as  |  không bằng: not as/so + adj + as",
+    "trigger": "so sánh các dự án, nhà thầu, bid (đấu thầu), sản phẩm.",
+    "exceptions": "tính từ ngắn 1 âm tiết + -er/-est; 2 âm tiết đuôi -y → -ier/-iest; dài ≥2 âm tiết dùng more/most. much/a lot/far + comparative (nhấn mạnh): much cheaper.",
+    "example": "The Panama Canal was cheaper than expected. / It is one of the busiest shipping routes in the world. / Bid A is not as expensive as Bid B."
+  },
+  {
+    "id": "g11",
+    "name": "11. Question forms (B1 general)",
+    "code": "FUNCTION make_question(type):\n    # Yes/No: Auxiliary + S + V?  (Do you...? / Are you...? / Have you...?)\n    # Wh-:    Wh- + Auxiliary + S + V?  (What / Where / When / Why / How / Which)\n    # Chủ ngữ làm chủ ngữ (ai cái gì làm hành động): Wh- + V? (không đảo)\n    #   Who wrote this report? (ai viết → không cần do/does)\n    # Trợ động từ tân ngữ: What do you mean? (cần do/does/did)\n    # Question tag: S + V, aux + not + pronoun?  (It's cheap, isn't it?)",
+    "trigger": "hỏi thông tin trong phỏng vấn, họp, build rapport (Unit 1.3), open/closed questions (Unit 5.3).",
+    "exceptions": "câu hỏi chủ ngữ không cần trợ động từ. Who called? (đúng), Who did call? (sai, trừ khi nhấn mạnh).",
+    "example": "How long did you work in Japan? / What did you like best about it? / Who is responsible for this order?"
+  },
+  {
+    "id": "g12",
+    "name": "12. Prepositions of time: in / on / at (B1 general)",
+    "code": "FUNCTION prep_time(time_unit):\n    in  + tháng/năm/mùa/buổi (long)   in May, in 2025, in summer, in the morning\n    on  + ngày/ngày cụ thể            on Monday, on 17 April, on Christmas Day\n    at  + giờ/ngày lễ/khoảng cố định  at 9am, at Christmas, at night, at the weekend (UK)\n    # Không cần giới từ: this / last / next / every + thời gian (this morning, last week)",
+    "trigger": "sắp xếp lịch hẹn, deadline, ngày giao hàng.",
+    "exceptions": "at night (quy tắc đặc biệt). on the weekend (Mỹ) vs at the weekend (Anh).",
+    "example": "The delivery is due on the 28th of May at 10am. / We plan to launch in March next year."
+  },
+  {
+    "id": "g13",
+    "name": "13. Passive voice: Present & Past Simple (B1 general / Unit 4)",
+    "code": "FUNCTION passive(tense):\n    # Tập trung vào vật bị tác động, không cần/không biết ai làm\n    Present Simple passive:  S + am/is/are + V3/ed   (by + agent)\n    Past Simple passive:     S + was/were + V3/ed\n    # Công thức: Object of active → Subject of passive; động từ chính → be + V3",
+    "trigger": "mô tả quy trình sản xuất, báo cáo (kết quả), văn phong trang trọng.",
+    "exceptions": "nội động từ (intransitive verbs: happen, arrive, sleep) không có dạng bị động. Agent (by...) chỉ thêm khi quan trọng.",
+    "example": "Healthy food products are sold around the world. / The business was founded in 2004. / A new factory was built two years later."
+  },
+  {
+    "id": "g14",
+    "name": "14. Countable / Uncountable: much / many / a few / a little (B1 general / Unit 7 BP)",
+    "code": "FUNCTION quantifier(noun_type):\n    # Đếm được (countable, số nhiều):  many, a few (một vài), few (ít, gần như không), a number of\n    # Không đếm được (uncountable):   much, a little (một chút), little (ít, gần như không), a great deal of\n    # Cả hai: some, any, a lot of, lots of, no, enough\n    # some (of) / any (of) / all (of) / most (of) / no / none (of) — Unit 7 BP",
+    "trigger": "nói về số lượng, phân bổ, câu hỏi \"how much/many\".",
+    "exceptions": "a few = có một ít (tích cực), few = quá ít (tiêu cực). none of + động từ số ít/many đều được. news/information/advice/equipment/furniture là uncountable — không thêm \"s\".",
+    "example": "Most of our customers are satisfied. / We don't have much time before the deadline. / A few staff members complained about the new schedule."
+  },
+  {
+    "id": "g15",
+    "name": "15. Relative clauses cơ bản (B1 general)",
+    "code": "FUNCTION relative_clause(noun_type):\n    # Người:  who / that          The recruiter who interviewed me was very friendly.\n    # Vật:    which / that        The report which you sent me is very clear.\n    # Sở hữu: whose               The company whose products we sell is based in Japan.\n    # Nơi:    where               The factory where we assemble the product is in Manchester.\n    # Thời gian: when             2010 was the year when Nissan released the Leaf.\n    # Định nghĩa (không có dấu phẩy) = cần thiết để hiểu; không định nghĩa (có dấu phẩy) = thêm thông tin",
+    "trigger": "kết hợp hai câu, định nghĩa thuật ngữ, mô tả người/công ty trong báo cáo.",
+    "exceptions": "trong mệnh đề định nghĩa, that có thể thay who/which. Trong mệnh đề không định nghĩa (có dấu phẩy) không được dùng that. Đại từ quan hệ làm tân ngữ có thể lược bỏ: The report (which) you sent...",
+    "example": "Evromed is a small family-owned business which deals in the pharmaceutical sector. / Beata, who is Polish, worked in Japan for five years."
+  },
+  {
+    "id": "g16",
+    "name": "16. Adverbs of degree (Unit 1.5)",
+    "code": "FUNCTION modify_degree(target_type):\n    # Tăng mức độ tính từ:        very / really + adj\n    # Giảm mức độ tính từ:        quite + adj tích cực  |  a bit + adj tiêu cực\n    # Nhấn mạnh so sánh hơn:      much / a lot + comparative (much bigger)\n    # Giảm nhẹ so sánh hơn:       a bit / a little + comparative (a bit bigger)\n    # Nhấn mạnh động từ:\n    #   very much → trước V hoặc cuối câu (I very much look forward to...)\n    #   really    → trước V (I really like this job)\n    #   a lot     → sau V + O (I like this job a lot)",
+    "trigger": "email giới thiệu bản thân (Unit 1.5), mô tả công việc/công ty, trắc nghiệm vị trí trạng từ.",
+    "exceptions": "a bit thường đi với nghĩa tiêu cực (a bit boring, a bit scary); quite thường đi với nghĩa tích cực (quite large). Không đặt 'a lot' trước động từ.",
+    "example": "I am really excited to be working for this company. / I very much look forward to meeting you all. / The meeting was a bit boring. / The company is much bigger than I expected."
+  },
+  {
+    "id": "g17",
+    "name": "Bảng tóm tắt điểm hay ra đề (Units 1, 2, 7, 8)",
+    "code": "=== 1. GIỚI TỪ HAY RA THI (Unit 7.1 & Review 7) ===\n  anxious ABOUT sth           (lo lắng về)\n  apologise TO sb FOR sth     (xin lỗi ai về việc gì)\n  offer assistance TO sb      (hỗ trợ ai)\n  complain TO sb ABOUT sth    (khiếu nại ai về việc gì)\n  confident IN / ABOUT doing  (tự tin trong việc)\n  satisfied WITH sth          (hài lòng với)\n\n=== 2. BẪY ĐỘNG TỪ + V-ING / TO-V ===\n  + V-ing : avoid, consider, suggest, keep, justify, risk,\n            look forward to, be credited with, How/What about\n  + to-V  : afford, agree, fail, manage, promise, refuse, would like\n  Khác nghĩa: remember / forget / stop / try (+ to-V vs + V-ing)\n\n=== 3. CỤM TỪ CỐ ĐỊNH (FUNCTIONAL LANGUAGE) ===\n  U1: put me in touch with the person in charge of...\n  U2: Sorry to interrupt / Going back to what I was saying / not a patch on\n  U7: fill sb in on / come up with a solution / sort out / put sb's mind at ease\n  U8: of utmost importance / make it your number one priority /\n      To sum up / That leaves... / In return",
+    "trigger": "ôn nước rút trước khi làm Part I Vocabulary (20 câu — 15 phút, chọn đáp án đúng cả nghĩa lẫn ngữ pháp).",
+    "exceptions": "Chú ý phân biệt: complain TO (người/công ty) vs complain ABOUT (vấn đề); mustn't (cấm) vs don't have to (không bắt buộc); of utmost importance (không dùng 'entire importance').",
+    "example": "She complained to the airline about the delay. / We are not satisfied with the compensation. / Nintendo is credited with producing the DS. / Completing this report is of utmost importance."
+  }
+];
+/*__GRAMMAR_END__*/
+
+(function(){
+"use strict";
+
+/* ============================================================
+   ICONS — hand-written inline SVG, Lucide style, currentColor
+   ============================================================ */
+var ICONS = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>',
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="4" rx="1"/><path d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/><path d="M9 14h6"/><path d="M9 17h4"/></svg>',
+  code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  rotate:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>',
+  keyboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>'
+};
+function icon(name){ return ICONS[name] || ''; }
+function el(tag, cls, html){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined) e.innerHTML = html;
+  return e;
+}
+function txt(tag, cls, text){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  e.textContent = text == null ? '' : String(text);
+  return e;
+}
+
+/* ============================================================
+   DERIVED DATA — everything reads from VOCAB / GRAMMAR only
+   ============================================================ */
+var UNITS = [];
+(function(){
+  var seen = {};
+  for(var i=0;i<VOCAB.length;i++){
+    var u = VOCAB[i].unit;
+    if(!seen[u]){ seen[u]=true; UNITS.push(u); }
+  }
+  UNITS.sort(function(a,b){ return a-b; });
+})();
+
+/* ============================================================
+   STATE MACHINE + CENTRAL TIMERS
+   state: 'menu' | 'flashcard' | 'quiz' | 'grammar'
+   ============================================================ */
+var state = 'menu';
+var timers = { timeouts:[], intervals:[], raf:null };
+function later(fn, ms){ var id = setTimeout(fn, ms); timers.timeouts.push(id); return id; }
+function clearAllTimers(){
+  for(var i=0;i<timers.timeouts.length;i++) clearTimeout(timers.timeouts[i]);
+  timers.timeouts = [];
+  for(var j=0;j<timers.intervals.length;j++) clearInterval(timers.intervals[j]);
+  timers.intervals = [];
+  if(timers.raf){ cancelAnimationFrame(timers.raf); timers.raf = null; }
+}
+/* duration-interpolated animation — always has onDone (A1/A3) */
+function animate(opts){
+  if(timers.raf) cancelAnimationFrame(timers.raf);
+  var start = performance.now();
+  var dur = opts.duration || 400;
+  var from = opts.from, to = opts.to;
+  var ease = opts.ease || function(t){ return t; };
+  function frame(now){
+    var p = Math.min(1, (now - start)/dur);
+    opts.onFrame(from + (to - from)*ease(p), p);
+    if(p < 1){ timers.raf = requestAnimationFrame(frame); }
+    else { timers.raf = null; if(opts.onDone) opts.onDone(); }
+  }
+  timers.raf = requestAnimationFrame(frame);
+}
+var easeOut = function(t){ return 1 - Math.pow(1-t, 3); };
+
+var VIEWS = {
+  menu: document.getElementById('view-menu'),
+  flashcard: document.getElementById('view-flashcard'),
+  quiz: document.getElementById('view-quiz'),
+  grammar: document.getElementById('view-grammar')
+};
+function setState(next){
+  state = next;
+  clearAllTimers();
+  Object.keys(VIEWS).forEach(function(k){
+    VIEWS[k].classList.toggle('hidden', k !== state);
+  });
+  var tabs = document.querySelectorAll('.tab-btn');
+  for(var i=0;i<tabs.length;i++){
+    tabs[i].classList.toggle('active', tabs[i].getAttribute('data-view') === state);
+  }
+  if(state === 'menu') renderHome();
+  if(state === 'flashcard') renderFlashSetup();
+  if(state === 'quiz') renderQuizSelect();
+  if(state === 'grammar') renderGrammar();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============================================================
+   localStorage helpers — prefix bpstudy_
+   ============================================================ */
+var LS = {
+  get: function(k, def){
+    try{ var v = localStorage.getItem('bpstudy_' + k); return v == null ? def : JSON.parse(v); }
+    catch(e){ return def; }
+  },
+  set: function(k, v){
+    try{ localStorage.setItem('bpstudy_' + k, JSON.stringify(v)); }catch(e){}
+  },
+  remove: function(k){
+    try{ localStorage.removeItem('bpstudy_' + k); }catch(e){}
+  }
+};
+function getKnown(){ return LS.get('known', []); }
+function isKnown(word){ return getKnown().indexOf(word) !== -1; }
+function markKnown(word){
+  var arr = getKnown();
+  if(arr.indexOf(word) === -1){ arr.push(word); LS.set('known', arr); }
+}
+function unmarkKnown(word){
+  var arr = getKnown().filter(function(w){ return w !== word; });
+  LS.set('known', arr);
+}
+var EXAM_WORDS = {
+  'think outside the box':1, 'determination':1, 'integrity':1, 'adaptability':1, 'adaptable':1,
+  'be credited with':1, 'greenhouse gas':1, 'renewable energy':1, 'diversify into':1,
+  'tertiary sector':1, 'cruise liner':1, 'sorry to interrupt':1, 'not a patch on':1,
+  'exclusive feature':1, 'premium service':1, 'priority boarding':1, 'no-frills':1,
+  'no queue':1, 'assertiveness':1, 'elite experience':1, 'compliment':1,
+  'insulation':1, 'water-cooler chat':1, 'catch up on':1, 'internal':1,
+  'internal email':1, 'productivity':1, 'work-life balance':1
+};
+function isExamWord(word){ return !!EXAM_WORDS[word]; }
+function getQuizBest(unitKey){ return LS.get('quiz_best_' + unitKey, 0); }
+function setQuizBest(unitKey, score){
+  if(score > getQuizBest(unitKey)) LS.set('quiz_best_' + unitKey, score);
+}
+
+/* progress % for a unit: max(known-ratio, best-quiz-ratio) */
+function unitProgress(unit){
+  var words = VOCAB.filter(function(v){ return v.unit === unit; });
+  var total = words.length || 1;
+  var known = words.filter(function(v){ return isKnown(v.word); }).length;
+  var knownRatio = known / total;
+  var best = getQuizBest('unit' + unit);
+  var quizRatio = Math.min(1, best / 10);
+  return Math.round(Math.max(knownRatio, quizRatio) * 100);
+}
+function overallProgress(){
+  if(!UNITS.length) return 0;
+  var sum = 0;
+  for(var i=0;i<UNITS.length;i++) sum += unitProgress(UNITS[i]);
+  return Math.round(sum / UNITS.length);
+}
+
+/* ============================================================
+   HOME / MENU
+   ============================================================ */
+function renderHome(){
+  var pct = overallProgress();
+  document.getElementById('overallPct').textContent = pct + '%';
+  document.getElementById('overallBar').style.width = pct + '%';
+  var knownTotal = getKnown().length;
+  document.getElementById('overallDetail').textContent =
+    knownTotal + '/' + VOCAB.length + ' từ đã biết';
+
+  var grid = document.getElementById('unitGrid');
+  grid.innerHTML = '';
+  UNITS.forEach(function(unit){
+    var words = VOCAB.filter(function(v){ return v.unit === unit; });
+    var known = words.filter(function(v){ return isKnown(v.word); }).length;
+    var p = unitProgress(unit);
+    var best = getQuizBest('unit' + unit);
+
+    var card = el('div', 'card unit-card');
+    var h3 = el('h3');
+    h3.appendChild(el('span','u-num','Unit '));
+    h3.appendChild(txt('span','', String(unit)));
+    card.appendChild(h3);
+
+    var meta = txt('div','meta', words.length + ' từ &middot; đã biết ' + known + ' &middot; quiz tốt nhất ' + best + '/10');
+    // meta uses textContent — replace &middot; workaround: build with spans
+    meta.textContent = '';
+    meta.appendChild(txt('span','', words.length + ' từ'));
+    meta.appendChild(txt('span','', '  ·  đã biết ' + known));
+    meta.appendChild(txt('span','', '  ·  quiz tốt nhất ' + best + '/10'));
+    card.appendChild(meta);
+
+    var pb = el('div','pbar');
+    var fill = el('span');
+    later(function(){ fill.style.width = p + '%'; }, 30);
+    pb.appendChild(fill);
+    card.appendChild(pb);
+
+    var pctLine = txt('div','meta', 'Tiến độ: ' + p + '%');
+    card.appendChild(pctLine);
+
+    var row = el('div','row');
+    var b1 = el('button','btn btn-primary', icon('layers') + ' Flashcard');
+    b1.addEventListener('click', function(){ flashUnit = unit; setState('flashcard'); });
+    var b2 = el('button','btn btn-ghost', icon('quiz') + ' Quiz');
+    b2.addEventListener('click', function(){ quizUnit = unit; setState('quiz'); });
+    row.appendChild(b1); row.appendChild(b2);
+    card.appendChild(row);
+
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================================
+   FLASHCARD
+   ============================================================ */
+var flashUnit = 'all';     // 'all' or unit number
+var flashMode = 'unknown'; // 'unknown' | 'all'
+var flashDeck = [];
+var flashIdx = 0;
+var flipAngle = 0;         // 0 = front, 180 = back
+var flipping = false;
+
+function renderFlashSetup(){
+  // unit pills
+  var pills = document.getElementById('flashUnitPills');
+  pills.innerHTML = '';
+  var allPill = el('button','pill' + (flashUnit==='all'?' active':''), 'Tất cả (' + VOCAB.length + ')');
+  allPill.addEventListener('click', function(){ flashUnit='all'; renderFlashSetup(); });
+  pills.appendChild(allPill);
+  var examCount = VOCAB.filter(function(v){ return isExamWord(v.word); }).length;
+  var examPill = el('button','pill' + (flashUnit==='exam'?' active':''), '★ Hay ra thi (' + examCount + ')');
+  examPill.addEventListener('click', function(){ flashUnit='exam'; renderFlashSetup(); });
+  pills.appendChild(examPill);
+  UNITS.forEach(function(u){
+    var n = VOCAB.filter(function(v){ return v.unit===u; }).length;
+    var p = el('button','pill' + (flashUnit===u?' active':''), 'Unit ' + u + ' (' + n + ')');
+    p.addEventListener('click', function(){ flashUnit=u; renderFlashSetup(); });
+    pills.appendChild(p);
+  });
+  // mode toggle
+  var mt = document.getElementById('flashModeToggle');
+  mt.innerHTML = icon('book') + (flashMode==='unknown' ? ' Chỉ từ chưa biết' : ' Hiển thị cả từ đã biết');
+  mt.onclick = function(){
+    flashMode = (flashMode==='unknown') ? 'all' : 'unknown';
+    renderFlashSetup();
+  };
+  rebuildFlashDeck();
+}
+
+function rebuildFlashDeck(){
+  clearAllTimers();
+  flipAngle = 0; flipping = false;
+  var pool = (flashUnit==='all') ? VOCAB.slice()
+    : (flashUnit==='exam') ? VOCAB.filter(function(v){ return isExamWord(v.word); })
+    : VOCAB.filter(function(v){ return v.unit===flashUnit; });
+  if(flashMode==='unknown') pool = pool.filter(function(v){ return !isKnown(v.word); });
+  // shuffle
+  for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  flashDeck = pool;
+  flashIdx = 0;
+  renderFlashCard();
+}
+
+function renderFlashCard(){
+  var stage = document.getElementById('flashStage');
+  stage.innerHTML = '';
+  if(flashDeck.length === 0 || flashIdx >= flashDeck.length){
+    var end = el('div','card flash-end');
+    end.innerHTML = '<div class="icon-big">' + icon('trophy') + '</div>';
+    end.appendChild(txt('h3','', flashDeck.length===0 ? 'Không còn từ nào!' : 'Hoàn thành vòng lặp!'));
+    var knownNow = getKnown().length;
+    end.appendChild(txt('p','', 'Bạn đã biết ' + knownNow + '/' + VOCAB.length + ' từ. Hãy ôn lại hoặc chuyển sang quiz.'));
+    var row = el('div','flip-actions');
+    var again = el('button','btn btn-primary', icon('rotate') + ' Ôn lại');
+    again.addEventListener('click', rebuildFlashDeck);
+    var toQuiz = el('button','btn btn-accent2', icon('quiz') + ' Làm quiz ngay');
+    toQuiz.addEventListener('click', function(){ quizUnit = flashUnit; setState('quiz'); });
+    row.appendChild(again); row.appendChild(toQuiz);
+    end.appendChild(row);
+    stage.appendChild(end);
+    return;
+  }
+  var item = flashDeck[flashIdx];
+
+  // HUD
+  var hud = el('div','flash-hud');
+  hud.appendChild(txt('span','', 'Thẻ '));
+  var strong = txt('strong','', (flashIdx+1) + '/' + flashDeck.length);
+  hud.appendChild(strong);
+  hud.appendChild(txt('span','', flashMode==='unknown' ? ' · bộ lọc: chưa biết' : ''));
+  stage.appendChild(hud);
+
+  // flip scene
+  var scene = el('div','flip-scene');
+  scene.setAttribute('role','button');
+  scene.setAttribute('tabindex','0');
+  var card = el('div','flip-card');
+  card.style.transform = 'rotateY(0deg)';
+
+  var front = el('div','flip-face flip-front');
+  front.appendChild(txt('div','word', item.word));
+  front.appendChild(txt('div','type', item.type || ''));
+  front.appendChild(txt('div','unit-badge', 'Unit ' + item.unit + (isKnown(item.word)? ' · đã biết' : '')));
+  if(isExamWord(item.word)){
+    front.appendChild(txt('div','exam-badge', '★ Hay ra thi'));
+  }
+  var hint = el('div','hint');
+  hint.innerHTML = icon('keyboard') + ' Nhấp hoặc nhấn Space để lật';
+  front.appendChild(hint);
+
+  var back = el('div','flip-face flip-back');
+  back.appendChild(txt('div','vi', item.vi));
+  if(item.coll){
+    var f1 = el('div','field coll');
+    f1.appendChild(txt('span','lbl','Collocation'));
+    f1.appendChild(txt('span','val', item.coll));
+    back.appendChild(f1);
+  }
+  if(item.ex){
+    var f2 = el('div','field ex');
+    f2.appendChild(txt('span','lbl','Example'));
+    f2.appendChild(txt('span','val', item.ex));
+    back.appendChild(f2);
+  }
+  if(item.root){
+    var f3 = el('div','field root');
+    f3.appendChild(txt('span','lbl','Word root'));
+    f3.appendChild(txt('span','val', item.root));
+    back.appendChild(f3);
+  }
+
+  card.appendChild(front); card.appendChild(back);
+  scene.appendChild(card);
+  stage.appendChild(scene);
+
+  // actions
+  var actions = el('div','flip-actions');
+  if(flashIdx > 0){
+    var prevBtn = el('button','btn btn-ghost', icon('rotate') + ' Thẻ trước');
+    prevBtn.style.flex = '0 0 auto';
+    prevBtn.addEventListener('click', function(){
+      flashIdx--;
+      flipAngle = 0; flipping = false;
+      renderFlashCard();
+    });
+    actions.appendChild(prevBtn);
+  }
+  var knownBtn = el('button','btn btn-primary', icon('check') + ' Đã biết');
+  knownBtn.addEventListener('click', function(){
+    markKnown(item.word);
+    flashIdx++;
+    flipAngle = 0; flipping = false;
+    renderFlashCard();
+  });
+  var unknownLabel = isKnown(item.word) ? ' Bỏ đã biết' : ' Chưa biết';
+  var unknownBtn = el('button','btn btn-accent2', icon('x') + unknownLabel);
+  unknownBtn.addEventListener('click', function(){
+    if(isKnown(item.word)) unmarkKnown(item.word);
+    flashIdx++;
+    flipAngle = 0; flipping = false;
+    renderFlashCard();
+  });
+  actions.appendChild(unknownBtn); actions.appendChild(knownBtn);
+  stage.appendChild(actions);
+
+  // flip handlers
+  var doFlip = function(){
+    if(flipping) return;
+    flipping = true;
+    var target = (flipAngle === 0) ? 180 : 0;
+    animate({
+      duration: 450, ease: easeOut,
+      from: flipAngle, to: target,
+      onFrame: function(v){ card.style.transform = 'rotateY(' + v + 'deg)'; },
+      onDone: function(){ flipAngle = target; flipping = false; }
+    });
+  };
+  scene.addEventListener('click', doFlip);
+  scene.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); doFlip(); }
+  });
+  flashFlipFn = doFlip;
+}
+var flashFlipFn = null;
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+var quizUnit = 'all';
+var quizCount = 10;
+var quizQuestions = [];
+var quizIdx = 0;
+var quizScore = 0;
+var quizWrong = [];
+var quizAnswered = false;
+
+var GRAMMAR_QUIZ = [
+  { unit:1, q:'How about ______ up your own website to show your projects?', correct:'setting', options:['setting','set','to set','sets'], explain:'How about / What about + V-ing.' },
+  { unit:1, q:'You ought ______ outside the box when applying for creative roles.', correct:'to think', options:['to think','think','thinking','thought'], explain:'ought to + V(nguyên thể).' },
+  { unit:1, q:'Why don\'t you ______ an email to the recruiter after the event?', correct:'send', options:['send','to send','sending','sent'], explain:'Why don\'t you + V(nguyên thể).' },
+  { unit:1, q:'I ______ look forward to meeting you all in person next Monday.', correct:'very much', options:['very much','a lot','a bit','quite'], explain:'very much có thể đứng trước động từ (I very much look forward to...); a lot chỉ đứng cuối câu.' },
+  { unit:1, q:'Can you put me in touch ______ the person in charge of marketing?', correct:'with', options:['with','to','for','about'], explain:'Cụm cố định Unit 1.4: put sb in touch WITH sb.' },
+  { unit:1, q:'The new office is ______ bigger than our previous workplace.', correct:'much', options:['much','very','quite','too'], explain:'Nhấn mạnh so sánh hơn dùng much / a lot + comparative (không dùng very).' },
+  { unit:2, q:'While I ______ in the office, I met someone who offered me a job.', correct:'was working', options:['was working','worked','work','had worked'], explain:'While + Past Continuous (hành động đang diễn ra) thì hành động ngắn (Past Simple) xen vào.' },
+  { unit:2, q:'It suddenly started to rain while we ______ in the park.', correct:'were sitting', options:['were sitting','sat','sit','have sat'], explain:'Hành động nền đang diễn ra sau while dùng Past Continuous.' },
+  { unit:2, q:'As you know, we ______ build a new factory in Indonesia next year.', correct:'are going to', options:['are going to','will be','build','built'], explain:'Kế hoạch đã được sắp xếp từ trước dùng be going to + V.' },
+  { unit:2, q:'Nintendo is credited ______ producing the best-selling handheld console.', correct:'with', options:['with','for','to','by'], explain:'Cụm hay ra thi Unit 2: be credited WITH + N/V-ing.' },
+  { unit:2, q:'Many oil giants are deciding whether to diversify ______ renewable energy.', correct:'into', options:['into','to','for','with'], explain:'Cụm hay ra thi Unit 2: diversify INTO (đa dạng hóa sang lĩnh vực mới).' },
+  { unit:2, q:'The old software is not a patch ______ the new automated system.', correct:'on', options:['on','in','with','to'], explain:'Idiom hay ra thi Unit 2: A is not a patch ON B (A kém xa B).' },
+  { unit:7, q:'The passengers were getting anxious ______ the long queues at check-in.', correct:'about', options:['about','with','for','to'], explain:'Giới từ Unit 7.1: anxious ABOUT sth.' },
+  { unit:7, q:'The airline apologised ______ passengers for the four-hour delay.', correct:'to', options:['to','for','with','about'], explain:'Giới từ Unit 7.1: apologise TO sb FOR sth.' },
+  { unit:7, q:'We are not satisfied ______ the compensation we received.', correct:'with', options:['with','about','for','to'], explain:'Giới từ Unit 7.1: satisfied WITH sth.' },
+  { unit:7, q:'She complained ______ the train company about the poor service.', correct:'to', options:['to','for','with','at'], explain:'Giới từ Unit 7.1: complain TO sb ABOUT sth.' },
+  { unit:7, q:'We can\'t avoid ______ changes to our customer service policy.', correct:'making', options:['making','to make','make','made'], explain:'avoid + V-ing.' },
+  { unit:7, q:'The company agreed ______ the customers\' money within three days.', correct:'to refund', options:['to refund','refunding','refund','refunded'], explain:'agree + to-V.' },
+  { unit:7, q:'Do you remember ______ the contract with the supplier last year?', correct:'signing', options:['signing','to sign','sign','signed'], explain:'remember + V-ing = nhớ lại việc đã làm trong quá khứ.' },
+  { unit:7, q:'______ of our guests realised that there was a problem with catering.', correct:'None', options:['None','No','Any','Most'], explain:'None of + the/our + N (không dùng No of).' },
+  { unit:8, q:'If we give workers private offices, they ______ less distracted.', correct:'will be', options:['will be','would be','were','are being'], explain:'Câu điều kiện loại 1 (tình huống có thật): If + Present Simple, will + V.' },
+  { unit:8, q:'If I ______ the boss, I would think very carefully about relocating.', correct:'were', options:['were','am','will be','would be'], explain:'Câu điều kiện loại 2 (giả định): If I were..., I would + V.' },
+  { unit:8, q:'The sales team ______ stock levels before accepting the big order.', correct:'had not checked', options:['had not checked','did not check','has not checked','was not checking'], explain:'Past Perfect (had + V3) diễn tả hành động xảy ra TRƯỚC một hành động khác trong quá khứ.' },
+  { unit:8, q:'We must finish this report today. It is of ______ importance.', correct:'utmost', options:['utmost','entire','complete','full'], explain:'Cụm cố định Unit 8.4: of utmost importance (cực kỳ quan trọng).' }
+];
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function pickDistractors(pool, correct, n){
+  var others = pool.filter(function(x){ return x && x !== correct; });
+  var uniq = [];
+  for(var i=0;i<others.length;i++){ if(uniq.indexOf(others[i])===-1) uniq.push(others[i]); }
+  return shuffle(uniq).slice(0, n);
+}
+function pickWordDistractors(v, n){
+  var sameType = VOCAB.filter(function(x){ return x.type === v.type && x.word !== v.word; }).map(function(x){ return x.word; });
+  var picked = pickDistractors(sameType, v.word, n);
+  if(picked.length < n){
+    var allWords = VOCAB.map(function(x){ return x.word; });
+    var extra = pickDistractors(allWords.filter(function(w){ return picked.indexOf(w) === -1; }), v.word, n - picked.length);
+    picked = picked.concat(extra);
+  }
+  return picked;
+}
+
+function buildQuestionPool(unitFilter){
+  var poolVocab = (unitFilter==='all') ? VOCAB.slice()
+    : (unitFilter==='exam') ? VOCAB.filter(function(v){ return isExamWord(v.word); })
+    : VOCAB.filter(function(v){ return v.unit===unitFilter; });
+  var allVi = VOCAB.map(function(v){ return v.vi; });
+  var qs = [];
+
+  poolVocab.forEach(function(v){
+    // word -> vi
+    var opts1 = [v.vi].concat(pickDistractors(allVi, v.vi, 3));
+    if(opts1.length >= 4){
+      qs.push({ type:'word2vi', unit:v.unit, q: v.word + ' (' + (v.type||'') + ')', correct: v.vi, options: shuffle(opts1) });
+    }
+    // vi -> word
+    var opts2 = [v.word].concat(pickWordDistractors(v, 3));
+    if(opts2.length >= 4){
+      qs.push({ type:'vi2word', unit:v.unit, q: v.vi, correct: v.word, options: shuffle(opts2) });
+    }
+    // fill-in-blank from example
+    if(v.ex && v.word){
+      var blanked = v.ex.replace(new RegExp('\\b' + escapeRe(v.word) + '\\b', 'i'), '______');
+      if(blanked !== v.ex){
+        var opts3 = [v.word].concat(pickWordDistractors(v, 3));
+        if(opts3.length >= 4){
+          qs.push({ type:'coll', unit:v.unit, q: blanked, correct: v.word, options: shuffle(opts3), blank:true });
+        }
+      }
+    }
+  });
+
+  // exam-style grammar & preposition questions
+  var gPool = (unitFilter==='all' || unitFilter==='exam')
+    ? GRAMMAR_QUIZ
+    : GRAMMAR_QUIZ.filter(function(g){ return g.unit === unitFilter; });
+  gPool.forEach(function(g){
+    qs.push({
+      type:'grammar', unit:g.unit, q:g.q, correct:g.correct,
+      options: shuffle(g.options), explain:g.explain, blank:true
+    });
+  });
+
+  return qs;
+}
+function escapeRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+function renderQuizSelect(){
+  clearAllTimers();
+  quizIdx = 0; quizScore = 0; quizWrong = []; quizAnswered = false;
+  var stage = document.getElementById('quizStage');
+  stage.innerHTML = '';
+  var box = el('div','card quiz-select');
+  box.appendChild(txt('h3','', 'Chọn unit để làm quiz'));
+  box.appendChild(txt('p','view-sub', 'Câu hỏi trắc nghiệm từ vựng, điền từ trong câu và ngữ pháp/giới từ chuẩn Part I đề thi.'));
+
+  var pills = el('div','pill-row');
+  var allP = el('button','pill' + (quizUnit==='all'?' active':''), 'Tất cả các unit');
+  allP.addEventListener('click', function(){ quizUnit='all'; renderQuizSelect(); });
+  pills.appendChild(allP);
+  var examP = el('button','pill' + (quizUnit==='exam'?' active':''), '★ Từ hay ra thi');
+  examP.addEventListener('click', function(){ quizUnit='exam'; renderQuizSelect(); });
+  pills.appendChild(examP);
+  UNITS.forEach(function(u){
+    var best = getQuizBest('unit' + u);
+    var p = el('button','pill' + (quizUnit===u?' active':''), 'Unit ' + u + (best ? ' · tốt nhất ' + best + '/10' : ''));
+    p.addEventListener('click', function(){ quizUnit=u; renderQuizSelect(); });
+    pills.appendChild(p);
+  });
+  box.appendChild(pills);
+
+  var countPills = el('div','pill-row');
+  [10, 20].forEach(function(cnt){
+    var cp = el('button','pill' + (quizCount===cnt?' active':''), cnt === 20 ? '20 câu (chuẩn Part I)' : '10 câu (nhanh)');
+    cp.addEventListener('click', function(){ quizCount = cnt; renderQuizSelect(); });
+    countPills.appendChild(cp);
+  });
+  box.appendChild(countPills);
+
+  var start = el('button','btn btn-primary', icon('play') + ' Bắt đầu ' + quizCount + ' câu');
+  start.style.fontSize = '1.05rem';
+  start.addEventListener('click', startQuiz);
+  box.appendChild(start);
+  stage.appendChild(box);
+}
+
+function startQuiz(){
+  var pool = buildQuestionPool(quizUnit);
+  // Ensure a balanced mix: ~30% grammar/preposition if available
+  var gQs = shuffle(pool.filter(function(q){ return q.type === 'grammar'; }));
+  var vQs = shuffle(pool.filter(function(q){ return q.type !== 'grammar'; }));
+  var wantG = Math.min(gQs.length, Math.max(2, Math.round(quizCount * 0.3)));
+  var chosen = gQs.slice(0, wantG).concat(vQs.slice(0, quizCount - wantG));
+  if(chosen.length < quizCount){
+    chosen = chosen.concat(shuffle(pool).slice(0, quizCount - chosen.length));
+  }
+  quizQuestions = shuffle(chosen).slice(0, quizCount);
+  quizIdx = 0; quizScore = 0; quizWrong = []; quizAnswered = false;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion(){
+  var stage = document.getElementById('quizStage');
+  stage.innerHTML = '';
+  if(quizIdx >= quizQuestions.length){ renderQuizResult(); return; }
+  var q = quizQuestions[quizIdx];
+  quizAnswered = false;
+
+  var hud = el('div','quiz-hud');
+  hud.appendChild(txt('span','', 'Câu ' + (quizIdx+1) + ' / ' + quizQuestions.length));
+  var sp = txt('span','score-pill', 'Điểm: ' + quizScore);
+  hud.appendChild(sp);
+  stage.appendChild(hud);
+
+  var card = el('div','card q-card');
+  card.appendChild(txt('div','q-num', (q.type==='grammar' ? 'Ngữ pháp / Giới từ · Unit ' + (q.unit||'') : 'Từ vựng · Unit ' + (q.unit||''))));
+  var qtext = el('div','q-text');
+  if(q.blank){
+    // render with ______ highlighted
+    var parts = q.q.split('______');
+    qtext.textContent = '';
+    qtext.appendChild(txt('span','', parts[0]||''));
+    qtext.appendChild(txt('span','blank','______'));
+    qtext.appendChild(txt('span','', parts[1]||''));
+  } else {
+    qtext.textContent = q.q;
+  }
+  card.appendChild(qtext);
+
+  var opts = el('div','opts');
+  var letters = ['A','B','C','D'];
+  q.options.forEach(function(opt, i){
+    var b = el('button','opt');
+    b.appendChild(txt('span','key', letters[i]));
+    b.appendChild(txt('span','', opt));
+    b.addEventListener('click', function(){ answerQuiz(b, opt, q, card); });
+    opts.appendChild(b);
+  });
+  card.appendChild(opts);
+
+  var fb = el('div','q-feedback');
+  fb.id = 'qFeedback';
+  card.appendChild(fb);
+
+  var nextRow = el('div','q-next-row');
+  nextRow.id = 'qNextRow';
+  card.appendChild(nextRow);
+
+  stage.appendChild(card);
+}
+
+function answerQuiz(btn, chosen, q, card){
+  if(quizAnswered) return;
+  quizAnswered = true;
+  var correct = (chosen === q.correct);
+  if(correct) quizScore++;
+  var spEl = document.querySelector('#quizStage .score-pill');
+  if(spEl) spEl.textContent = 'Điểm: ' + quizScore;
+
+  var allBtns = card.querySelectorAll('.opt');
+  for(var i=0;i<allBtns.length;i++){
+    allBtns[i].disabled = true;
+    var label = allBtns[i].querySelector('span:last-child').textContent;
+    if(label === q.correct) allBtns[i].classList.add('correct');
+    else if(allBtns[i] === btn) allBtns[i].classList.add('wrong');
+  }
+
+  var fb = card.querySelector('#qFeedback');
+  fb.className = 'q-feedback show ' + (correct ? 'ok' : 'no');
+  fb.textContent = correct
+    ? 'Chính xác! ' + (q.explain ? ('Công thức: ' + q.explain) : '')
+    : 'Chưa đúng. Đáp án: ' + q.correct + (q.explain ? ' (' + q.explain + ')' : '');
+
+  if(!correct){
+    quizWrong.push({ q: q.q, correct: q.correct, chosen: chosen });
+  }
+
+  var nextRow = card.querySelector('#qNextRow');
+  var isLast = (quizIdx === quizQuestions.length - 1);
+  var nextBtn = el('button','btn btn-primary', (isLast ? 'Xem kết quả ' : 'Câu tiếp theo ') + icon('arrow'));
+  nextBtn.addEventListener('click', function(){ quizIdx++; renderQuizQuestion(); });
+  nextRow.appendChild(nextBtn);
+}
+
+function renderQuizResult(){
+  // save best (normalized to /10 scale for unit progress)
+  var key = (quizUnit === 'all' || quizUnit === 'exam') ? quizUnit : ('unit' + quizUnit);
+  var norm10 = Math.round(quizScore / quizQuestions.length * 10);
+  setQuizBest(key, norm10);
+
+  var stage = document.getElementById('quizStage');
+  stage.innerHTML = '';
+  var pct = Math.round(quizScore / quizQuestions.length * 100);
+  var box = el('div','card quiz-result');
+
+  var circle = el('div','score-circle');
+  circle.style.setProperty('--pct', pct);
+  circle.appendChild(txt('div','num', quizScore + '/' + quizQuestions.length));
+  circle.appendChild(txt('div','den', pct + '%'));
+  box.appendChild(circle);
+
+  var msg = pct >= 80 ? 'Tuyệt vời!' : pct >= 50 ? 'Khá tốt, cố lên!' : 'Cần ôn thêm nhé.';
+  box.appendChild(txt('h3','', msg));
+  box.appendChild(txt('p','sub', 'Điểm cao nhất lưu lại: ' + getQuizBest(key) + '/10'));
+
+  var row = el('div','flip-actions');
+  var again = el('button','btn btn-primary', icon('rotate') + ' Làm lại');
+  again.addEventListener('click', startQuiz);
+  var home = el('button','btn btn-ghost', icon('home') + ' Về trang chủ');
+  home.addEventListener('click', function(){ setState('menu'); });
+  row.appendChild(again); row.appendChild(home);
+  box.appendChild(row);
+
+  if(quizWrong.length){
+    box.appendChild(txt('h4','', 'Ôn lại các câu sai (' + quizWrong.length + ')'));
+    var list = el('div','review-list');
+    quizWrong.forEach(function(w){
+      var it = el('div','review-item');
+      it.appendChild(txt('div','rq', w.q));
+      it.appendChild(txt('div','ra', 'Đáp án đúng: ' + w.correct));
+      it.appendChild(txt('div','rw', 'Bạn chọn: ' + w.chosen));
+      list.appendChild(it);
+    });
+    box.appendChild(list);
+  }
+  stage.appendChild(box);
+}
+
+/* ============================================================
+   GRAMMAR VIEWER
+   ============================================================ */
+var grammarActive = 0;
+function renderGrammar(){
+  var list = document.getElementById('grammarList');
+  list.innerHTML = '';
+  if(!GRAMMAR.length){
+    list.appendChild(txt('div','meta', 'Chưa có dữ liệu ngữ pháp.'));
+    document.getElementById('grammarDetail').innerHTML = '';
+    return;
+  }
+  if(grammarActive >= GRAMMAR.length) grammarActive = 0;
+  GRAMMAR.forEach(function(g, i){
+    var b = el('button','g-item' + (i===grammarActive?' active':''));
+    b.appendChild(txt('span','', g.name || ('Grammar ' + (i+1))));
+    var chev = el('span','chev', icon('chevron'));
+    b.appendChild(chev);
+    b.addEventListener('click', function(){ grammarActive = i; renderGrammar(); });
+    list.appendChild(b);
+  });
+  renderGrammarDetail(GRAMMAR[grammarActive]);
+}
+function renderGrammarDetail(g){
+  var d = document.getElementById('grammarDetail');
+  d.innerHTML = '';
+  d.appendChild(txt('h3','', g.name || ''));
+
+  if(g.code){
+    d.appendChild(txt('div','g-code', g.code));
+  }
+  if(g.raw && !g.code && !g.trigger && !g.exceptions && !g.example){
+    d.appendChild(txt('div','g-raw', g.raw));
+    return;
+  }
+  if(g.trigger){
+    var f1 = el('div','g-field');
+    var l1 = el('div','lbl'); l1.innerHTML = icon('target') + ' Dùng khi';
+    f1.appendChild(l1);
+    f1.appendChild(txt('div','val', g.trigger));
+    d.appendChild(f1);
+  }
+  if(g.exceptions){
+    var f2 = el('div','g-field');
+    var l2 = el('div','lbl'); l2.innerHTML = icon('spark') + ' Lưu ý / ngoại lệ';
+    f2.appendChild(l2);
+    f2.appendChild(txt('div','val', g.exceptions));
+    d.appendChild(f2);
+  }
+  if(g.example){
+    var f3 = el('div','g-field example');
+    var l3 = el('div','lbl'); l3.innerHTML = icon('book') + ' Ví dụ';
+    f3.appendChild(l3);
+    f3.appendChild(txt('div','val', g.example));
+    d.appendChild(f3);
+  }
+  if(g.raw){
+    d.appendChild(txt('div','g-raw', g.raw));
+  }
+}
+
+/* ============================================================
+   WIRE UP + INIT
+   ============================================================ */
+function initStaticLabels(){
+  document.getElementById('brandLogo').innerHTML = icon('book');
+  document.getElementById('tab-menu').innerHTML = icon('home') + ' Trang chủ';
+  document.getElementById('tab-flashcard').innerHTML = icon('layers') + ' Flashcard';
+  document.getElementById('tab-quiz').innerHTML = icon('quiz') + ' Quiz';
+  document.getElementById('tab-grammar').innerHTML = icon('code') + ' Ngữ pháp';
+  document.getElementById('resetProgressBtn').innerHTML = icon('trash') + ' Xóa toàn bộ tiến độ';
+  var footerEl = document.getElementById('appFooter');
+  if(footerEl) footerEl.textContent = 'Business English B1 Study Lab · ' + VOCAB.length + ' từ · Units 1, 2, 7, 8 · Business Partner B1 (Pearson, 2018) & Ontap';
+}
+
+document.getElementById('tabs').addEventListener('click', function(e){
+  var btn = e.target.closest('.tab-btn');
+  if(!btn) return;
+  setState(btn.getAttribute('data-view'));
+});
+
+document.getElementById('resetProgressBtn').addEventListener('click', function(){
+  if(!confirm('Xóa toàn bộ tiến độ đã lưu (từ đã biết + điểm quiz)?')) return;
+  ['known'].concat(UNITS.map(function(u){ return 'quiz_best_unit'+u; })).concat(['quiz_best_all','quiz_best_exam'])
+    .forEach(function(k){ LS.remove(k); });
+  renderHome();
+});
+
+/* global keyboard: Space flips flashcard when in flashcard view */
+document.addEventListener('keydown', function(e){
+  if(state !== 'flashcard') return;
+  if(e.code === 'Space' && !e.target.matches('button,input,textarea,select')){
+    e.preventDefault();
+    if(flashFlipFn) flashFlipFn();
+  }
+});
+
+initStaticLabels();
+setState('menu');
+
+})();
+</script>
+</body>
+</html>
